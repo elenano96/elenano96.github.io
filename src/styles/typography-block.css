@@ -15,7 +15,7 @@ prose-content {
   }
 
   :is(img, video) {
-    margin-inline: auto;
+    border: 1px solid var(--border);
   }
 
   summary {

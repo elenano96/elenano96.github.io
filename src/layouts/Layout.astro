@@ -1,7 +1,12 @@
 ---
+import "@fontsource-variable/archivo/wdth.css"
+import "@fontsource-variable/archivo/wdth-italic.css"
+import "@fontsource-variable/chivo-mono/index.css"
 import "@/styles/reset.css"
 import "@/styles/fonts.css"
 import "@/styles/color.css"
+import "@/styles/shape.css"
+import "@/styles/layout.css"
 import "@/styles/typography.css"
 import "@/styles/typography-headings.css"
 import "@/styles/typography-inline.css"
@@ -10,18 +15,39 @@ import "@/styles/typography-block.css"
 import "@/styles/typography-tables.css"
 import "@/styles/typography-math.css"
 import "@/styles/callout.css"
-import "@/styles/layout.css"
-import "@/styles/shape.css"
-import { SITE } from "@/consts"
+
+import Footer from "@/components/Footer.astro"
+import Head from "@/components/Head.astro"
+import Header from "@/components/Header.astro"
+import { useT, type Lang, type Route } from "@/i18n"
+
+type Props = {
+  lang: Lang
+  /** Sección activa en la navegación. */
+  route?: Route
+  title?: string
+  description?: string
+  /** URL de la página equivalente en el otro idioma, si existe. */
+  alternate?: string
+  noindex?: boolean
+  article?: { date: Date }
+}
+
+const { lang, route, alternate, ...meta } = Astro.props
+const t = useT(lang)
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{SITE.name}</title>
-  </head>
+<html lang={t("site.locale")} dir="ltr">
+  <Head lang={lang} alternate={alternate} {...meta} />
   <body>
-    <main><slot /></main>
+    <grid-lines aria-hidden="true">
+      {Array.from({ length: 12 }, () => <i />)}
+    </grid-lines>
+    <a href="#main" data-skip>{t("site.skip")}</a>
+    <site-frame>
+      <Header lang={lang} route={route} alternate={alternate} />
+      <main id="main"><slot /></main>
+      <Footer lang={lang} />
+    </site-frame>
   </body>
 </html>

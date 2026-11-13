@@ -10,6 +10,7 @@ const notes = defineCollection({
     date: z.coerce.date(),
     tags: z.array(z.string()).optional(),
     draft: z.boolean().optional(),
+    permalink: z.string().optional(),
   }),
 })
 
@@ -23,6 +24,9 @@ const work = defineCollection({
     status: z.enum(["published", "building", "soon"]),
     year: z.number().optional(),
     link: z.url().optional(),
+    demo: z.string().optional(),
+    demoPending: z.boolean().optional(),
+    permalink: z.string().optional(),
   }),
 })
 

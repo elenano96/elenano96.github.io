@@ -1,7 +1,7 @@
 prose-content {
   a {
-    --underline: var(--muted-foreground);
-    color: var(--foreground);
+    --underline: currentColor;
+    color: var(--accent);
   }
 
   :is(strong, b) {
@@ -15,7 +15,8 @@ prose-content {
 
   :where(code) {
     font-family: var(--font-mono);
-    font-size: 0.9em;
+    font-size: 0.88em;
+    letter-spacing: 0;
     padding: 0.1em 0.3em;
     border-radius: var(--radius-sm);
     background-color: color-mix(in oklab, var(--muted) 60%, transparent);
@@ -42,7 +43,7 @@ prose-content {
     margin-block-end: 0.2em;
     color: var(--foreground);
     border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    box-shadow: inset 0 -1px 0 var(--border);
+    border-radius: var(--radius-sm);
+    border-block-end-width: 2px;
   }
 }

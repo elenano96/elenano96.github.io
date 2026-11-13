@@ -8,7 +8,6 @@ prose-content {
 
     display: block;
     max-inline-size: fit-content;
-    margin-inline: auto;
     overflow-x: auto;
     font-size: var(--step--1);
 

@@ -1,0 +1,131 @@
+---
+import { render, type CollectionEntry } from "astro:content"
+import PageHead from "@/components/PageHead.astro"
+import { href, otherLang, useT, withBase, type Lang } from "@/i18n"
+import Layout from "@/layouts/Layout.astro"
+import { entrySlug } from "@/lib/content"
+
+type Props = {
+  lang: Lang
+  entry: CollectionEntry<"work">
+  translation?: CollectionEntry<"work">
+}
+
+const { lang, entry, translation } = Astro.props
+const t = useT(lang)
+const { data } = entry
+const { Content } = await render(entry)
+const alternate =
+  translation && href(otherLang(lang), "work", entrySlug(translation))
+---
+
+<Layout
+  lang={lang}
+  route="work"
+  title={data.name}
+  description={data.summary}
+  alternate={alternate}
+>
+  <PageHead
+    kicker={`${data.number} / ${t("work.kicker")}`}
+    title={data.name}
+    lede={data.summary}
+  >
+    <dl data-meta slot="meta">
+      <div>
+        <dt>{t("work.col.status")}</dt>
+        <dd>{t(`work.status.${data.status}`)}</dd>
+      </div>
+      {data.year && (
+          <div>
+            <dt>{t("work.col.year")}</dt>
+            <dd>{data.year}</dd>
+          </div>
+        )}
+      {data.stack.length > 0 && (
+          <div>
+            <dt>{t("work.col.stack")}</dt>
+            <dd>{data.stack.join(", ")}</dd>
+          </div>
+        )}
+      {data.link && (
+          <div>
+            <dt>{t("work.col.link")}</dt>
+            <dd>
+              <a href={data.link} rel="noopener noreferrer">{t("work.open")}</a>
+            </dd>
+          </div>
+        )}
+    </dl>
+  </PageHead>
+
+  <work-body data-grid>
+    <prose-content data-numbered><Content /></prose-content>
+    {(data.demo || data.demoPending) && (
+        <figure>
+          {data.demo ? (
+            <iframe src={withBase(data.demo)} title={data.name} loading="lazy" />
+          ) : (
+            <figure-slot aria-hidden="true" />
+          )}
+          <figcaption>
+            {t("work.demo.figure")} {data.number}.{" "}
+            {data.demo ? t("work.demo.caption") : t("work.demo.pending")}
+          </figcaption>
+        </figure>
+      )}
+    <p data-back><a href={href(lang, "work")}>{t("work.back")}</a></p>
+  </work-body>
+</Layout>
+
+<style>
+  work-body {
+    row-gap: var(--space-xl);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--foreground);
+  }
+
+  prose-content,
+  figure,
+  [data-back] {
+    grid-column: 1 / -1;
+  }
+
+  iframe,
+  figure-slot {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--foreground);
+  }
+
+  figure-slot {
+    border-style: dashed;
+    border-color: var(--muted-foreground);
+  }
+
+  figcaption {
+    margin-block-start: var(--space-2xs);
+    font-family: var(--font-mono);
+    font-size: var(--step-mono);
+    letter-spacing: var(--tracking-mono);
+    color: var(--muted-foreground);
+  }
+
+  [data-back] {
+    font-family: var(--font-mono);
+    font-size: var(--step-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+
+  @media (width >= 56rem) {
+    prose-content {
+      grid-column: 1 / span 7;
+    }
+
+    figure {
+      grid-column: 1 / span 9;
+    }
+  }
+</style>

@@ -19,25 +19,161 @@
   --space-xl-2xl: clamp(3rem, 2.4453rem + 2.7057vw, 4.5rem);
   --space-2xl-3xl: clamp(4rem, 2.9831rem + 4.9605vw, 6.75rem);
 
-  --grid-max-width: 75.94rem;
-  --grid-gutter: var(--space-s-m);
-  --grid-columns: 12;
-  --grid-edge: max(
-    var(--grid-gutter),
-    (100% - var(--grid-max-width)) / 2 + var(--grid-gutter)
-  );
-  --grid-column-width: calc(
-    (
-        min(100%, var(--grid-max-width)) -
-          (var(--grid-columns) + 1) * var(--grid-gutter)
-      ) /
-      var(--grid-columns)
-  );
-
-  --page-offset-top: var(--space-xl);
-  --page-offset-bottom: var(--space-m);
 }
 
 html {
   scrollbar-gutter: stable;
+}
+
+/* --- Grilla de 12 columnas ------------------------------------------- */
+
+:root {
+  --frame-max: 90rem;
+  --frame-pad: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
+  --grid-gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
+  --row-bleed: var(--space-2xs);
+}
+
+site-frame,
+grid-lines {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--frame-max);
+  margin-inline: auto;
+  padding-inline: var(--frame-pad);
+}
+
+site-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100svh;
+
+  main {
+    flex: 1;
+  }
+}
+
+/* Líneas de 1px que insinúan la grilla detrás del contenido. */
+grid-lines {
+  position: fixed;
+  inset-block: 0;
+  inset-inline: 0;
+  z-index: -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+  pointer-events: none;
+
+  i {
+    border-inline-start: 1px solid var(--rule);
+
+    &:nth-child(n + 5) {
+      display: none;
+    }
+
+    &:nth-child(4) {
+      border-inline-end: 1px solid var(--rule);
+    }
+  }
+
+  @media (width >= 56rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    i:nth-child(n + 5) {
+      display: block;
+    }
+
+    i:nth-child(4) {
+      border-inline-end: 0;
+    }
+
+    i:last-child {
+      border-inline-end: 1px solid var(--rule);
+    }
+  }
+}
+
+[data-grid] {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--grid-gap);
+}
+
+/* --- Piezas compartidas ---------------------------------------------- */
+
+[data-skip] {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: var(--frame-pad);
+  z-index: 10;
+  padding: var(--space-2xs) var(--space-xs);
+  background-color: var(--foreground);
+  color: var(--background);
+  transform: translateY(-110%);
+
+  &:focus-visible {
+    transform: none;
+  }
+}
+
+/* Bloque de metadatos en mono: pares etiqueta / valor. */
+[data-meta] {
+  font-family: var(--font-mono);
+  font-size: var(--step-mono);
+  line-height: 1.45;
+  letter-spacing: var(--tracking-mono);
+  border-block-start: 1px solid var(--foreground);
+
+  div {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
+    column-gap: var(--space-xs);
+    padding-block: var(--space-2xs);
+    border-block-end: 1px solid var(--border);
+  }
+
+  dt {
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+}
+
+[data-kicker] {
+  font-family: var(--font-mono);
+  font-size: var(--step-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+/* Encabezado de sección: etiqueta a la izquierda, dato a la derecha. */
+[data-section-head] {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block-end: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--step-mono);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+
+  h2 {
+    color: var(--foreground);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
 }

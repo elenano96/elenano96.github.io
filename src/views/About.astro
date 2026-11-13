@@ -1,0 +1,126 @@
+---
+import PageHead from "@/components/PageHead.astro"
+import { SITE } from "@/consts"
+import { href, otherLang, useT, type Lang } from "@/i18n"
+import Layout from "@/layouts/Layout.astro"
+
+type Props = { lang: Lang }
+
+const { lang } = Astro.props
+const t = useT(lang)
+const pretty = (url: string) =>
+  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
+const contacts = [
+  { label: "LinkedIn", href: SITE.linkedin, text: pretty(SITE.linkedin) },
+  { label: "GitHub", href: SITE.github, text: pretty(SITE.github) },
+  { label: t("about.email"), href: `mailto:${SITE.email}`, text: SITE.email },
+]
+---
+
+<Layout
+  lang={lang}
+  route="about"
+  title={t("about.title")}
+  description={t("about.description")}
+  alternate={href(otherLang(lang), "about")}
+>
+  <PageHead title={t("about.title")} />
+  <about-body data-grid>
+    <prose-content>
+      <p>{t("about.p1")}</p>
+      <p>
+        {t("about.p2")}{" "}
+        <a href={href(lang, "work")}>{t("home.work")}</a>.
+      </p>
+      <p>{t("about.p3")}</p>
+    </prose-content>
+  </about-body>
+
+  <section>
+    <header data-section-head>
+      <h2>{t("about.contact")}</h2>
+    </header>
+    <ul data-contact>
+      {contacts.map((item) => (
+          <li>
+            <a href={item.href} rel="noopener noreferrer" data-grid>
+              <span>{item.label}</span>
+              <span>{item.text}</span>
+            </a>
+          </li>
+        ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  prose-content {
+    grid-column: 1 / -1;
+    font-size: var(--step-1);
+
+    @media (width >= 56rem) {
+      grid-column: 1 / span 7;
+    }
+  }
+
+  section {
+    margin-block-start: var(--space-2xl-3xl);
+  }
+
+  [data-contact] {
+    border-block-start: 1px solid var(--foreground);
+
+    li {
+      border-block-end: 1px solid var(--border);
+    }
+
+    a {
+      row-gap: var(--space-3xs);
+      margin-inline: calc(-1 * var(--row-bleed));
+      padding: var(--space-s) var(--row-bleed);
+      color: var(--foreground);
+      text-decoration: none;
+      transition:
+        background-color var(--duration) var(--ease),
+        color var(--duration) var(--ease);
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--foreground);
+        color: var(--background);
+
+        span {
+          color: inherit;
+        }
+      }
+    }
+
+    span {
+      grid-column: 1 / -1;
+      overflow-wrap: anywhere;
+    }
+
+    span:first-child {
+      font-family: var(--font-mono);
+      font-size: var(--step-mono);
+      letter-spacing: var(--tracking-mono);
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+    }
+
+    span:last-child {
+      font-size: var(--step-1);
+      font-weight: 650;
+      font-stretch: 88%;
+    }
+
+    @media (width >= 56rem) {
+      a {
+        align-items: baseline;
+      }
+
+      span:first-child { grid-column: 1 / span 2; }
+      span:last-child { grid-column: 3 / -1; }
+    }
+  }
+</style>

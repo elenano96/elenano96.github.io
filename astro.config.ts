@@ -13,10 +13,19 @@ import { headingAnchors } from "./src/lib/heading-anchors"
 
 export default defineConfig({
   site: "https://lenumiranda.github.io",
+  trailingSlash: "always",
+  i18n: {
+    locales: ["es", "en"],
+    defaultLocale: "es",
+    routing: { prefixDefaultLocale: false },
+  },
   compressHTML: true,
   prefetch: { prefetchAll: true },
   integrations: [
-    sitemap(),
+    sitemap({
+      i18n: { defaultLocale: "es", locales: { es: "es-AR", en: "en" } },
+      filter: (page) => !page.endsWith("/404/"),
+    }),
   ],
   markdown: {
     syntaxHighlight: false,

@@ -1,0 +1,143 @@
+---
+import ThemeToggle from "@/components/ThemeToggle.astro"
+import { SITE } from "@/consts"
+import { href, otherLang, useT, type Lang, type Route } from "@/i18n"
+
+type Props = { lang: Lang; route?: Route; alternate?: string }
+
+const { lang, route, alternate } = Astro.props
+const t = useT(lang)
+const other = otherLang(lang)
+const sections = ["work", "notes", "about"] as const
+// Sin traducción equivalente, el selector lleva al inicio del otro idioma.
+const switchTo = alternate ?? href(other, "home")
+---
+
+<header data-grid>
+  <a href={href(lang, "home")} data-brand>{SITE.name}</a>
+  <nav aria-label={t("nav.label")}>
+    <ul>
+      {sections.map((section) => (
+          <li>
+            <a
+              href={href(lang, section)}
+              aria-current={route === section ? "page" : undefined}
+            >
+              {t(`nav.${section}`)}
+            </a>
+          </li>
+        ))}
+    </ul>
+  </nav>
+  <header-tools>
+    <lang-switch role="group" aria-label={t("lang.label")}>
+      {(["es", "en"] as const).map((code, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {code === lang ? (
+              <span aria-current="true" title={t(`lang.${code}`)}>
+                {code.toUpperCase()}
+              </span>
+            ) : (
+              <a
+                href={switchTo}
+                hreflang={code}
+                lang={code}
+                title={t(`lang.${code}`)}
+                aria-label={t(`lang.${code}`)}
+              >
+                {code.toUpperCase()}
+              </a>
+            )}
+          </>
+        ))}
+    </lang-switch>
+    <ThemeToggle lang={lang} />
+  </header-tools>
+</header>
+
+<style>
+  header {
+    align-items: baseline;
+    row-gap: var(--space-2xs);
+    padding-block: var(--space-s);
+    border-block-end: 1px solid var(--foreground);
+    font-family: var(--font-mono);
+    font-size: var(--step-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+  }
+
+  [data-brand] {
+    grid-column: 1 / span 6;
+    font-family: var(--font-sans);
+    font-size: var(--step-0);
+    font-weight: 700;
+    font-stretch: 88%;
+    letter-spacing: var(--tracking-tight);
+    text-transform: none;
+    text-decoration: none;
+    color: var(--foreground);
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
+
+  nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: var(--space-m);
+    }
+  }
+
+  header-tools {
+    grid-column: 7 / -1;
+    display: flex;
+    justify-content: flex-end;
+    column-gap: var(--space-s);
+  }
+
+  lang-switch {
+    display: flex;
+    column-gap: 0.4em;
+    color: var(--muted-foreground);
+
+    [aria-current] {
+      color: var(--foreground);
+    }
+  }
+
+  a:not([data-brand]) {
+    color: var(--muted-foreground);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--accent);
+    }
+
+    &[aria-current="page"] {
+      color: var(--accent);
+    }
+  }
+
+  @media (width >= 56rem) {
+    [data-brand] {
+      grid-column: 1 / span 6;
+    }
+
+    nav {
+      grid-column: 7 / span 4;
+      grid-row: 1;
+    }
+
+    header-tools {
+      grid-column: 11 / -1;
+      justify-content: space-between;
+    }
+  }
+</style>
