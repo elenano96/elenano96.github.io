@@ -1,0 +1,27 @@
+---
+import "@/styles/reset.css"
+import "@/styles/fonts.css"
+import "@/styles/color.css"
+import "@/styles/typography.css"
+import "@/styles/typography-headings.css"
+import "@/styles/typography-inline.css"
+import "@/styles/typography-lists.css"
+import "@/styles/typography-block.css"
+import "@/styles/typography-tables.css"
+import "@/styles/typography-math.css"
+import "@/styles/callout.css"
+import "@/styles/layout.css"
+import "@/styles/shape.css"
+import { SITE } from "@/consts"
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{SITE.name}</title>
+  </head>
+  <body>
+    <main><slot /></main>
+  </body>
+</html>
