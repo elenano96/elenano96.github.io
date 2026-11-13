@@ -95,7 +95,7 @@ const alternate =
   figure-slot {
     display: block;
     inline-size: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     border: 1px solid var(--foreground);
   }
 
@@ -125,7 +125,11 @@ const alternate =
     }
 
     figure {
-      grid-column: 1 / span 9;
+      grid-column: 1 / span 7;
+    }
+
+    figure:has(iframe) {
+      grid-column: 1 / -1;
     }
   }
 </style>

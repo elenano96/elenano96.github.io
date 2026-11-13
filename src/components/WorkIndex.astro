@@ -32,7 +32,9 @@ const t = useT(lang)
             <row-status data-status={data.status}>
               {t(`work.status.${data.status}`)}
             </row-status>
-            <row-year>{data.year ?? "—"}</row-year>
+            <row-year data-empty={data.year ? undefined : ""}>
+              {data.year ?? "—"}
+            </row-year>
           </a>
         </li>
       ))}
@@ -72,10 +74,6 @@ const t = useT(lang)
       background-color var(--duration) var(--ease),
       color var(--duration) var(--ease);
 
-    > * {
-      grid-column: 2;
-    }
-
     &:hover,
     &:focus-visible {
       background-color: var(--foreground);
@@ -91,10 +89,17 @@ const t = useT(lang)
     }
   }
 
+  :is(row-name, row-summary, row-stack, row-status, row-year) {
+    grid-column: 2;
+  }
+
   row-number {
     grid-column: 1;
     grid-row: 1;
-    align-self: baseline;
+  }
+
+  row-year[data-empty] {
+    display: none;
   }
 
   row-name {
@@ -146,7 +151,10 @@ const t = useT(lang)
     }
 
     &[data-status="building"]::before {
-      box-shadow: inset 0.275em 0 0 currentColor;
+      box-sizing: border-box;
+      inline-size: calc(0.55em + 2px);
+      block-size: calc(0.55em + 2px);
+      border-inline-start-width: 0.33em;
     }
   }
 
@@ -178,5 +186,6 @@ const t = useT(lang)
     row-stack { grid-column: 8 / span 2; margin-block-start: 0; }
     row-status { grid-column: 10 / span 2; }
     row-year { grid-column: 12; }
+    row-year[data-empty] { display: block; }
   }
 </style>

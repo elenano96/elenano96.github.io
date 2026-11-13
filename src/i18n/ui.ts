@@ -72,7 +72,8 @@ const es = {
   "about.p1":
     "Soy project manager de automatización y estudio Sistemas en la Universidad de Buenos Aires. Mi base es el diseño UX/UI.",
   "about.p2":
-    "Diseño y construyo herramientas para gestionar proyectos de software. Las que están publicadas o en construcción figuran en el índice de trabajos.",
+    "Diseño y construyo herramientas para gestionar proyectos de software. Las que están publicadas o en construcción figuran en el",
+  "about.p2Link": "índice de trabajos",
   "about.p3": "Vivo en Buenos Aires, Argentina.",
   "about.contact": "Contacto",
   "about.email": "Email",
@@ -151,7 +152,8 @@ const en: Record<keyof typeof es, string> = {
   "about.p1":
     "I'm an automation project manager and a Systems student at the University of Buenos Aires. My background is in UX/UI design.",
   "about.p2":
-    "I design and build tools for running software projects. The ones that are live or in progress are listed in the work index.",
+    "I design and build tools for running software projects. The ones that are live or in progress are listed in the",
+  "about.p2Link": "work index",
   "about.p3": "I live in Buenos Aires, Argentina.",
   "about.contact": "Contact",
   "about.email": "Email",

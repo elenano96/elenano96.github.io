@@ -70,10 +70,6 @@ const t = useT(lang)
       background-color var(--duration) var(--ease),
       color var(--duration) var(--ease);
 
-    > * {
-      grid-column: 1 / -1;
-    }
-
     &:hover,
     &:focus-visible {
       background-color: var(--foreground);
@@ -83,6 +79,10 @@ const t = useT(lang)
         color: inherit;
       }
     }
+  }
+
+  :is(time, note-title, note-summary) {
+    grid-column: 1 / -1;
   }
 
   time,
