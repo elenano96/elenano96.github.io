@@ -22,10 +22,7 @@ export default defineConfig({
   compressHTML: true,
   prefetch: { prefetchAll: true },
   integrations: [
-    sitemap({
-      i18n: { defaultLocale: "es", locales: { es: "es-AR", en: "en" } },
-      filter: (page) => !page.endsWith("/404/"),
-    }),
+    sitemap(),
   ],
   markdown: {
     syntaxHighlight: false,
