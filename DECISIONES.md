@@ -35,7 +35,7 @@ Una línea por decisión, con el porqué.
 - Saqué "EVM" del sitio: la herramienta no calcula valor ganado, y "Qué mide" describe solo lo que el tablero calcula.
 - Demo del tablero copiada al sitio (licencia MIT, datos ficticios) en vez de embeber la de la cuenta vieja: no depende de una cuenta a la que hoy no tenés acceso. Lleva `noindex` para no competir con el original en buscadores.
 - En mobile la demo embebida ocupa el 75% de la altura de pantalla, y hay un link para abrirla completa.
-- Proyecto 03: el dato vino sin completar, lo traté como "próximamente". No asumí qué es "Alexa".
+- Proyecto 03: "Apacheta", con contenido tomado de tu presentación. Dejé afuera datos familiares, estadísticas y nombres que podrían ser de organizaciones. Clave de archivo `apacheta`.
 - "Estado" en el inicio: "Construyendo 02, Consultor de stacks". Sale de los datos; no inventé disponibilidad laboral.
 - Sobre mí: solo con los datos del pedido. El CV adjunto no se usó.
 - Notas: una plantilla en ES y EN con `draft: true`. Sin notas publicadas, el listado muestra una línea sobria con link al RSS.

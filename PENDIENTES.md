@@ -37,12 +37,17 @@ lo que no estaba en los datos quedó afuera.
 - [CONFIRMAR] El email queda visible en "Sobre mí". Para sacarlo, borrá esa
   línea de `contacts` en `src/views/About.astro`.
 
-## 4. Proyecto 03 (con Alexa)
+## 4. Proyecto 03 (Apacheta)
 
-- [COMPLETAR] Línea de resumen: en tus datos vino sin completar, quedó como
-  "Detalles próximamente". Archivos: `src/content/work/es/alexa.md` y
-  `src/content/work/en/alexa.md`.
-- [CONFIRMAR] Traducción del nombre: "Project with Alexa".
+- [CONFIRMAR] En tus datos figuraba como "Proyecto con Alexa", pero la
+  presentación no menciona Alexa y plantea "cero nube, cero cuentas de
+  terceros". Lo publiqué como "Apacheta". Si Alexa es otro proyecto, avisame.
+- [DECIDIR] Dejé afuera del sitio: lo de tus primos y padrinos docentes, el
+  piloto en escuelas de tus familiares, las estadísticas de escuelas rurales,
+  la referencia a "GIA" (no sé si es una empresa) y la lista de especialistas.
+  Si querés sumar algo, decime qué.
+- [DECIDIR] ¿Linkear la presentación desde la página? Hoy no está linkeada.
+- Estado "Próximamente": cambialo a `building` cuando arranque la fase 0.
 
 ## 5. Proyecto 02 (Consultor de stacks)
 
