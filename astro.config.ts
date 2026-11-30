@@ -22,7 +22,7 @@ const hasNotes = ["es", "en"].some((lang) => {
 })
 
 export default defineConfig({
-  site: "https://elenano96.github.io",
+  site: "https://elenamiranda.com.ar",
   trailingSlash: "always",
   i18n: {
     locales: ["es", "en"],

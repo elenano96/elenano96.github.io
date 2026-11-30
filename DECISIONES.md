@@ -11,6 +11,7 @@ Una línea por decisión, con el porqué.
 - Favicon nuevo en SVG (cuadrado cobalto con tres líneas). Sin imágenes generadas ni logo inventado.
 - Nombre público en minúsculas, tal como vino en los datos. Vive en una sola constante (`src/consts.ts`).
 - Cuenta de GitHub `elenano96` (temporal, mientras se recupera `lenumiranda`). Repo `elenano96.github.io` para que el sitio quede en la raíz, sin `base`.
+- Dominio propio `elenamiranda.com.ar` (NIC.ar, DNS en Cloudflare en modo "DNS only" para que GitHub emita el HTTPS). La URL pública no depende de la cuenta de GitHub, así que mover el repo no la cambia.
 
 ## Fase 2: bilingüe
 
