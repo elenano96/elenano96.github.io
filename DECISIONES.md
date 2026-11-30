@@ -54,3 +54,7 @@ Una línea por decisión, con el porqué.
 - Imagen para compartir (Open Graph) tipográfica, generada desde el propio sitio con `scripts/og.mjs`.
 - Links a GitHub ocultos (`github` y `repo` en null en `src/consts.ts`) mientras se usa la cuenta temporal: un perfil sin historia resta más de lo que suma.
 - Dominio propio `elenamiranda.com.ar` (registrado en NIC.ar, DNS en Cloudflare con registros "DNS only"). `www` redirige al dominio raíz. La URL ya no depende de la cuenta de GitHub.
+- "Sobre mí" pasa a ser contenido en Markdown (`src/content/pages/`), no cadenas del diccionario: es texto largo y se edita como una nota.
+- Experiencia sin nombres de empresas ni clientes: se describe por rol, período y tipo de proyecto o industria.
+- Foto de perfil en la columna angosta derecha (fija al hacer scroll en desktop), con borde de 1px y sin redondeo. Astro genera versiones optimizadas por tamaño.
+- Campo `linkType` en trabajos (repo, deck o site): la etiqueta del link dice qué abre.
