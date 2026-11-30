@@ -15,6 +15,10 @@ bun run preview    # sirve dist/ para revisar el resultado final
 Publicar: `git push` a `main`. El workflow `.github/workflows/deploy.yml`
 compila y publica en GitHub Pages. No hay paso manual.
 
+Dominio: `https://elenamiranda.com.ar` (DNS en Cloudflare, registros en modo
+"DNS only"). La dirección vive en `site` de `astro.config.ts` y en
+`public/CNAME`; si cambia, actualizar los dos y Settings → Pages → Custom domain.
+
 ## Regla 1: todo cambio de contenido va en ES y EN
 
 - Textos de interfaz: `src/i18n/ui.ts`. Una clave nueva va en `es` y en `en`
