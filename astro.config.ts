@@ -12,7 +12,7 @@ import { headingNamespace } from "./src/lib/heading-namespace"
 import { headingAnchors } from "./src/lib/heading-anchors"
 
 export default defineConfig({
-  site: "https://lenumiranda.github.io",
+  site: "https://elenano96.github.io",
   trailingSlash: "always",
   i18n: {
     locales: ["es", "en"],

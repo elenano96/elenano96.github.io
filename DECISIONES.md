@@ -10,7 +10,7 @@ Una línea por decisión, con el porqué.
 - Mantuve el soporte de Markdown de la plantilla (avisos `:::note`, código resaltado, fórmulas). Ya funciona y sirve para las notas.
 - Favicon nuevo en SVG (cuadrado cobalto con tres líneas). Sin imágenes generadas ni logo inventado.
 - Nombre público en minúsculas, tal como vino en los datos. Vive en una sola constante (`src/consts.ts`).
-- Usuario de GitHub `lenumiranda`: el dato vino sin completar y es la cuenta autenticada en esta sesión.
+- Cuenta de GitHub `elenano96` (temporal, mientras se recupera `lenumiranda`). Repo `elenano96.github.io` para que el sitio quede en la raíz, sin `base`.
 
 ## Fase 2: bilingüe
 

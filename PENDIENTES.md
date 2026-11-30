@@ -24,9 +24,9 @@ lo que no estaba en los datos quedó afuera.
 
 ## 3. Datos personales
 
-- [CONFIRMAR] Usuario de GitHub: usé `lenumiranda` (es la cuenta con la que
-  está iniciada la sesión; en tus datos vino como `[USUARIO]`). Se cambia en
-  `src/consts.ts` y `astro.config.ts`.
+- [DECIDIR] El sitio está en la cuenta temporal `elenano96`. Cuando recuperes
+  `lenumiranda`, elegí si lo dejás ahí o lo transferís (cambia la URL, salvo
+  que conectes un dominio propio). Se cambia en `src/consts.ts` y `astro.config.ts`.
 - [CONFIRMAR] Nombre en minúsculas ("elena miranda"), tal como lo escribiste.
   Se cambia en `src/consts.ts`.
 - [CONFIRMAR] Bloque "Estado" del inicio: dice "Construyendo 02, Consultor de
