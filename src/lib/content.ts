@@ -35,6 +35,15 @@ export async function getNotes(lang: Lang) {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
 }
 
+/**
+ * ¿Hay al menos una nota publicada (sin `draft`) en este idioma?
+ * Mientras no haya, la sección Notas no aparece en el menú, el inicio ni el pie.
+ */
+export async function hasPublishedNotes(lang: Lang) {
+  const all = await getCollection("notes", ({ data }) => !data.draft)
+  return all.some((entry) => entryLang(entry) === lang)
+}
+
 /** Busca la misma pieza en otro idioma (misma clave). */
 export function findTranslation<T extends Entry>(
   entry: T,

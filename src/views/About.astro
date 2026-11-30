@@ -55,7 +55,12 @@ const contacts = [
     <ul data-contact>
       {contacts.map((item) => (
           <li>
-            <a href={item.href} rel="noopener noreferrer" data-grid>
+            <a
+              href={item.href}
+              target={item.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              data-grid
+            >
               <span>{item.label}</span>
               <span>{item.text}</span>
             </a>

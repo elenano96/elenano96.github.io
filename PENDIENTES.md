@@ -65,3 +65,5 @@ lo que no estaba en los datos quedó afuera.
 ## 7. Notas
 
 - [COMPLETAR] Primera nota. Plantilla: `src/content/notes/es/plantilla.md`.
+  Mientras no haya ninguna publicada, la sección Notas no aparece en el sitio;
+  al publicar la primera (sin `draft: true`) aparece sola.

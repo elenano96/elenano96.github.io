@@ -58,3 +58,9 @@ Una línea por decisión, con el porqué.
 - Experiencia sin nombres de empresas ni clientes: se describe por rol, período y tipo de proyecto o industria.
 - Foto de perfil en la columna angosta derecha (fija al hacer scroll en desktop), con borde de 1px y sin redondeo. Astro genera versiones optimizadas por tamaño.
 - Campo `linkType` en trabajos (repo, deck o site): la etiqueta del link dice qué abre.
+- Notas oculta (menú, inicio, pie, RSS y sitemap) mientras no haya ninguna nota publicada. Aparece sola al publicar la primera, sin tocar código.
+- Barra superior fija con fondo sólido. En mobile, un botón "Menú" abre un panel con el `popover` nativo del navegador: sin JavaScript, se cierra con Esc o tocando afuera, y atenúa la página con un color plano (sin desenfoque).
+- Áreas táctiles de 44px como mínimo en la barra.
+- Navegación anterior / siguiente al pie de cada trabajo.
+- Links que abren en otra pestaña marcados con una flecha tipográfica (↗), oculta para lectores de pantalla. No es un ícono.
+- En pantallas táctiles las filas-link invierten color al tocarlas (no hay hover).

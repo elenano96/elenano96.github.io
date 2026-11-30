@@ -3,7 +3,7 @@ import { render, type CollectionEntry } from "astro:content"
 import PageHead from "@/components/PageHead.astro"
 import { href, otherLang, useT, withBase, type Lang } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
-import { entrySlug } from "@/lib/content"
+import { entrySlug, getWork } from "@/lib/content"
 
 type Props = {
   lang: Lang
@@ -17,6 +17,12 @@ const { data } = entry
 const { Content } = await render(entry)
 const alternate =
   translation && href(otherLang(lang), "work", entrySlug(translation))
+
+// Trabajo anterior y siguiente en el índice, para recorrerlos en orden.
+const all = await getWork(lang)
+const index = all.findIndex((item) => item.id === entry.id)
+const prev = all[index - 1]
+const next = all[index + 1]
 ---
 
 <Layout
@@ -52,7 +58,7 @@ const alternate =
           <div>
             <dt>{t("work.col.link")}</dt>
             <dd>
-              <a href={data.link} rel="noopener noreferrer">{t(`work.link.${data.linkType}`)}</a>
+              <a href={data.link} target="_blank" rel="noopener noreferrer">{t(`work.link.${data.linkType}`)}</a>
             </dd>
           </div>
         )}
@@ -80,7 +86,30 @@ const alternate =
           </figcaption>
         </figure>
       )}
-    <p data-back><a href={href(lang, "work")}>{t("work.back")}</a></p>
+    <nav data-pager aria-label={t("work.title")}>
+      {prev ? (
+          <a href={href(lang, "work", entrySlug(prev))} rel="prev">
+            <span>{t("work.prev")}</span>
+            <b>{prev.data.number} {prev.data.name}</b>
+          </a>
+        ) : (
+          <a href={href(lang, "work")}>
+            <span>{t("work.title")}</span>
+            <b>{t("work.back")}</b>
+          </a>
+        )}
+      {next ? (
+          <a href={href(lang, "work", entrySlug(next))} rel="next">
+            <span>{t("work.next")}</span>
+            <b>{next.data.number} {next.data.name}</b>
+          </a>
+        ) : (
+          <a href={href(lang, "work")}>
+            <span>{t("work.title")}</span>
+            <b>{t("work.back")}</b>
+          </a>
+        )}
+    </nav>
   </work-body>
 </Layout>
 
@@ -93,7 +122,7 @@ const alternate =
 
   prose-content,
   figure,
-  [data-back] {
+  [data-pager] {
     grid-column: 1 / -1;
   }
 
@@ -130,11 +159,51 @@ const alternate =
     color: var(--muted-foreground);
   }
 
-  [data-back] {
-    font-family: var(--font-mono);
-    font-size: var(--step-mono);
-    letter-spacing: var(--tracking-mono);
-    text-transform: uppercase;
+  /* Anterior / siguiente: dos celdas separadas por una línea. */
+  [data-pager] {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-block: 1px solid var(--foreground);
+
+    a {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3xs);
+      padding: var(--space-s) var(--row-bleed);
+      color: var(--foreground);
+      text-decoration: none;
+      transition:
+        background-color var(--duration) var(--ease),
+        color var(--duration) var(--ease);
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        background-color: var(--foreground);
+        color: var(--background);
+      }
+
+      & + a {
+        border-inline-start: 1px solid var(--foreground);
+        text-align: end;
+        align-items: flex-end;
+      }
+    }
+
+    span {
+      font-family: var(--font-mono);
+      font-size: var(--step-mono);
+      letter-spacing: var(--tracking-mono);
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    b {
+      font-size: var(--step-1);
+      font-weight: 700;
+      font-stretch: 88%;
+      line-height: 1.15;
+    }
   }
 
   @media (width >= 56rem) {

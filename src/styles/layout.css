@@ -36,6 +36,12 @@ body {
   --frame-pad: clamp(1rem, 0.4rem + 2.6vw, 2.5rem);
   --grid-gap: clamp(0.75rem, 0.5rem + 1vw, 1.5rem);
   --row-bleed: var(--space-2xs);
+  --header-height: 3.5rem;
+}
+
+html {
+  /* Los anclas (#seccion) no quedan tapados por la barra fija. */
+  scroll-padding-block-start: calc(var(--header-height) + var(--space-s));
 }
 
 site-frame,
@@ -105,6 +111,22 @@ grid-lines {
 }
 
 /* --- Piezas compartidas ---------------------------------------------- */
+
+/* Link que abre en otra pestaña: flecha tipográfica, no un ícono. */
+main a[target="_blank"]::after {
+  content: "\2197" / "";
+  margin-inline-start: 0.15em;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  text-decoration: none;
+  display: inline-block;
+}
+
+/* Filas-link: en pantallas táctiles, la fila invierte al tocarla. */
+:is(work-index, note-index, [data-contact]) a:active {
+  background-color: var(--foreground);
+  color: var(--background);
+}
 
 [data-skip] {
   position: absolute;
