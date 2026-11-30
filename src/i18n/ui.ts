@@ -51,8 +51,9 @@ const es = {
   "work.status.soon": "Próximamente",
   "work.kicker": "Trabajo",
   "work.back": "Volver al índice",
-  "work.open": "Abrir",
-  "work.demo.caption": "Demo con datos ficticios.",
+  "work.repo": "Repositorio",
+  "work.demo.full": "Abrir la demo completa",
+  "work.demo.caption": "Demo con datos ficticios. Lo que edites queda solo en tu navegador.",
   "work.demo.pending":
     "Captura pendiente. La demo se publica con datos ficticios.",
   "work.demo.figure": "Fig.",
@@ -131,8 +132,9 @@ const en: Record<keyof typeof es, string> = {
   "work.status.soon": "Coming soon",
   "work.kicker": "Work",
   "work.back": "Back to the index",
-  "work.open": "Open",
-  "work.demo.caption": "Demo running on fictional data.",
+  "work.repo": "Repository",
+  "work.demo.full": "Open the full demo",
+  "work.demo.caption": "Demo running on fictional data. Anything you edit stays in your browser.",
   "work.demo.pending":
     "Screenshot pending. The demo will run on fictional data.",
   "work.demo.figure": "Fig.",

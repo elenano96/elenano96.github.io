@@ -31,9 +31,10 @@ Una línea por decisión, con el porqué.
 
 - Colección `work` con: `number`, `name`, `summary`, `stack`, `status` (published | building | soon), `year`, `link`, más `demo` y `demoPending` para la demo embebida.
 - `year` es opcional: el proyecto 03 no tiene fecha y no inventé una.
-- Trabajo 01: escribí Problema, Decisiones, Qué mide y Stack con lo que se desprende de los datos. "Qué aprendí" quedó afuera (PENDIENTES.md): es opinión tuya.
-- "Qué mide" usa las definiciones estándar de valor ganado, que son públicas; no describe datos de ningún proyecto.
-- Sin ruta al HTML del tablero: la página muestra un marco punteado con la leyenda "Captura pendiente".
+- Trabajo 01: contenido tomado del README y la documentación del repo público `pm-dashboard-public`. Nombre: "Automation PM Dashboard", el nombre real del proyecto. "Qué aprendí" quedó afuera: es opinión tuya.
+- Saqué "EVM" del sitio: la herramienta no calcula valor ganado, y "Qué mide" describe solo lo que el tablero calcula.
+- Demo del tablero copiada al sitio (licencia MIT, datos ficticios) en vez de embeber la de la cuenta vieja: no depende de una cuenta a la que hoy no tenés acceso. Lleva `noindex` para no competir con el original en buscadores.
+- En mobile la demo embebida ocupa el 75% de la altura de pantalla, y hay un link para abrirla completa.
 - Proyecto 03: el dato vino sin completar, lo traté como "próximamente". No asumí qué es "Alexa".
 - "Estado" en el inicio: "Construyendo 02, Consultor de stacks". Sale de los datos; no inventé disponibilidad laboral.
 - Sobre mí: solo con los datos del pedido. El CV adjunto no se usó.
@@ -51,3 +52,4 @@ Una línea por decisión, con el porqué.
 - Transiciones de página con View Transitions nativas de CSS (`@view-transition`), sin JavaScript. Con `prefers-reduced-motion` se desactivan.
 - Secciones numeradas (01, 02...) en las páginas de caso, generadas por CSS.
 - Imagen para compartir (Open Graph) tipográfica, generada desde el propio sitio con `scripts/og.mjs`.
+- Links a GitHub ocultos (`github` y `repo` en null en `src/consts.ts`) mientras se usa la cuenta temporal: un perfil sin historia resta más de lo que suma.

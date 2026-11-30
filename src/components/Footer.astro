@@ -13,10 +13,14 @@ const t = useT(lang)
   <ul>
     <li><a href={rssHref(lang)}>{t("footer.rss")}</a></li>
     <li><a href={SITE.linkedin} rel="noopener noreferrer">LinkedIn</a></li>
-    <li><a href={SITE.github} rel="noopener noreferrer">GitHub</a></li>
-    <li>
-      <a href={SITE.repo} rel="noopener noreferrer">{t("footer.source")}</a>
-    </li>
+    {SITE.github && (
+        <li><a href={SITE.github} rel="noopener noreferrer">GitHub</a></li>
+      )}
+    {SITE.repo && (
+        <li>
+          <a href={SITE.repo} rel="noopener noreferrer">{t("footer.source")}</a>
+        </li>
+      )}
   </ul>
 </footer>
 

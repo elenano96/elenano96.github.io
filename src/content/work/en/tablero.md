@@ -1,39 +1,48 @@
 ---
 number: "01"
-name: Project management dashboard
-summary: A web dashboard that uses earned value (EVM) metrics to track progress, hours and variance on automation projects.
-stack: [HTML, CSS, JavaScript]
+name: Automation PM Dashboard
+summary: A tracking dashboard for PMs running automation projects. Roadmap, hours by stage and role, schedule variance and a RAID log in one view.
+stack: [HTML, CSS, JavaScript, html2canvas]
 status: published
 year: 2026
-permalink: project-management-dashboard
-demoPending: true
-# To embed the demo: copy the HTML to public/demos/tablero/index.html,
-# remove "demoPending" and add:  demo: /demos/tablero/index.html
-# Sections still to be written (see PENDIENTES.md): "What I learned".
+link: https://github.com/lenumiranda/pm-dashboard-public
+permalink: automation-pm-dashboard
+demo: /demos/automation-pm-dashboard/
 ---
+
+This is the open source version of the tool I designed and use to manage my portfolio of automation projects. The demo below runs on fictional data: four made-up retail and logistics accounts with nine projects between them.
 
 ## Problem
 
-To keep an automation project on track I need three things in view at once: how far along it is, how many hours it has used, and how far it has drifted from the plan. A percent-complete figure can't do that alone. It says nothing about whether the progress came on time or what it cost in hours.
+On an automation project, status tends to be scattered. The roadmap lives in a slide deck, the hours in an export from the timesheet tool, the risks in a spreadsheet, and the committed date in someone's head. I wanted to answer three questions about any project, fast:
+
+- Are we on schedule against the planned end?
+- How much of the estimated effort have we used, by stage and by role?
+- What's blocking us, and who owns it?
 
 ## Decisions
 
-- **Earned value as the foundation.** The dashboard never shows percent complete in isolation. It sets progress against the plan and against the hours spent.
-- **Fictional data in the demo.** Nothing published on this site comes from real projects or real clients.
+- **A single static page.** No build step, no backend, nothing to install: open `index.html` and it runs. It can be hosted for free and adapted by editing plain JavaScript.
+- **No network calls.** A Content-Security-Policy blocks them. Anything you edit stays in your own browser.
+- **The planned end is a baseline.** You set it once; changing it requires a reason, and every change goes into a history.
+- **Hours and roles come from the data file**, not the interface. What you edit on screen is what the PM decides: roadmap, progress, comments, RAID.
+- **A weekly portfolio view that exports to PNG**, ready to drop into a status report.
+- **Configurable thresholds.** Traffic-light cutoffs, stages and holidays live in a config file.
 
 ## What it measures
 
-Earned value compares three series: what was planned, what got done, and what was spent. The variances and indices follow from those.
-
-| Metric | How it's calculated | The question it answers |
+| Metric | How it's calculated | What it's for |
 | --- | --- | --- |
-| Planned value (PV) | Work scheduled to date | How much should be done? |
-| Earned value (EV) | Work completed, measured against the plan | How much is done? |
-| Actual cost (AC) | Hours spent | What did it take to get here? |
-| Schedule variance (SV) | EV − PV | Am I ahead or behind? |
-| Cost variance (CV) | EV − AC | Did I spend more or less than planned? |
-| SPI and CPI | EV / PV and EV / AC | How efficiently is the project moving? |
+| Hours burn | Hours spent / hours estimated, by stage, by role and overall | Seeing where the effort is going |
+| Roadmap progress | Working days elapsed / total working days | Measures time elapsed, not work done |
+| Manual progress | A percentage entered by hand for each stage | Checking it against time and hours |
+| Schedule variance | Estimated end − planned end, in days and as a % | Knowing how far the date has slipped |
+| Scope changes | Number of change items in the RAID log and their impact in days | Explaining where the slip comes from |
+
+From these, each project gets a schedule status: on track, at risk or behind. It's marked behind when the variance crosses the threshold, or when there's an open issue or a blocked stage.
+
+The key reading is hours burn against roadmap progress for the same stage. If hours run well ahead of time elapsed, that stage will probably need more hours than estimated.
 
 ## Stack
 
-HTML, CSS and JavaScript.
+HTML, CSS and plain JavaScript, no frameworks. html2canvas for image export. Hosted on GitHub Pages.

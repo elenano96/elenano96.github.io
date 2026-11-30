@@ -3,30 +3,33 @@
 Lo que falta completar, en orden de impacto. Nada de esto se ve en el sitio:
 lo que no estaba en los datos quedó afuera.
 
-## 1. Tablero (trabajo 01): demo o captura
+## 1. Tablero (trabajo 01): "Qué aprendí"
 
-- [COMPLETAR] Demo con datos ficticios. Copiá el HTML a
-  `public/demos/tablero/index.html` y en `src/content/work/es/tablero.md` y
-  `src/content/work/en/tablero.md` reemplazá `demoPending: true` por
-  `demo: /demos/tablero/index.html`. Antes de publicarlo, revisá que no tenga
-  nombres de clientes, empresas ni datos reales.
-- Mientras tanto la página muestra un recuadro que dice "Captura pendiente".
+- [COMPLETAR] Es la única sección del caso que falta. No la escribí porque es
+  opinión tuya. Va al final de `src/content/work/es/tablero.md` y
+  `src/content/work/en/tablero.md`, como `## Qué aprendí` / `## What I learned`.
+- [REVISAR] Reescribí el caso con lo que dice el README del repo
+  `pm-dashboard-public`. Ojo: tu bajada original decía "métricas de valor
+  ganado (EVM)", pero la herramienta no calcula EVM (mide tiempo transcurrido,
+  consumo de horas, avance manual y desvío de plazo). Lo saqué del sitio.
+  Revisalo también en tu CV.
+- [DECIDIR] La demo es una copia alojada en este sitio
+  (`public/demos/automation-pm-dashboard/`). Si actualizás el repo original,
+  hay que volver a copiar `index.html`, `config.js` y `data/projects.js`.
 
-## 2. Tablero (trabajo 01): texto del caso
+## 2. Cuenta de GitHub
 
-- [COMPLETAR] Sección "Qué aprendí" (no está en la página: no la inventé).
-- [COMPLETAR] Sección "Decisiones": hoy tiene solo dos puntos que salen de tus
-  datos. Sumá las decisiones reales de diseño.
-- [CONFIRMAR] "Qué mide": puse las métricas estándar de valor ganado
-  (PV, EV, AC, SV, CV, SPI, CPI). Sacá las que el tablero no muestre.
-- [CONFIRMAR] Stack "HTML, CSS, JavaScript" (lo deduje de que es un archivo HTML).
-- [CONFIRMAR] Año 2026.
+- [DECIDIR] Mientras uses la cuenta temporal `elenano96`, el sitio no muestra
+  links a GitHub (perfil ni código). Para mostrarlos, completá `github` y
+  `repo` en `src/consts.ts`.
+- [DECIDIR] Cuando recuperes `lenumiranda`: dejar el sitio en `elenano96` o
+  transferir el repo (cambia la URL, salvo que conectes un dominio propio).
+- El trabajo 01 sí linkea al repo público `lenumiranda/pm-dashboard-public`.
+  Si la cuenta vieja fue hackeada (no solo perdiste el acceso), sacá ese
+  `link` hasta recuperarla.
 
 ## 3. Datos personales
 
-- [DECIDIR] El sitio está en la cuenta temporal `elenano96`. Cuando recuperes
-  `lenumiranda`, elegí si lo dejás ahí o lo transferís (cambia la URL, salvo
-  que conectes un dominio propio). Se cambia en `src/consts.ts` y `astro.config.ts`.
 - [CONFIRMAR] Nombre en minúsculas ("elena miranda"), tal como lo escribiste.
   Se cambia en `src/consts.ts`.
 - [CONFIRMAR] Bloque "Estado" del inicio: dice "Construyendo 02, Consultor de

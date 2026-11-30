@@ -12,7 +12,9 @@ const pretty = (url: string) =>
   url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
 const contacts = [
   { label: "LinkedIn", href: SITE.linkedin, text: pretty(SITE.linkedin) },
-  { label: "GitHub", href: SITE.github, text: pretty(SITE.github) },
+  ...(SITE.github
+    ? [{ label: "GitHub", href: SITE.github, text: pretty(SITE.github) }]
+    : []),
   { label: t("about.email"), href: `mailto:${SITE.email}`, text: SITE.email },
 ]
 ---

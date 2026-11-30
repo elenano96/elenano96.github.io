@@ -52,7 +52,7 @@ const alternate =
           <div>
             <dt>{t("work.col.link")}</dt>
             <dd>
-              <a href={data.link} rel="noopener noreferrer">{t("work.open")}</a>
+              <a href={data.link} rel="noopener noreferrer">{t("work.repo")}</a>
             </dd>
           </div>
         )}
@@ -71,6 +71,12 @@ const alternate =
           <figcaption>
             {t("work.demo.figure")} {data.number}.{" "}
             {data.demo ? t("work.demo.caption") : t("work.demo.pending")}
+            {data.demo && (
+              <>
+                {" "}
+                <a href={withBase(data.demo)}>{t("work.demo.full")}</a>
+              </>
+            )}
           </figcaption>
         </figure>
       )}
@@ -97,6 +103,18 @@ const alternate =
     inline-size: 100%;
     aspect-ratio: 16 / 9;
     border: 1px solid var(--foreground);
+  }
+
+  iframe {
+    @media (width < 56rem) {
+      aspect-ratio: auto;
+      block-size: 75svh;
+    }
+  }
+
+  figcaption a {
+    color: var(--accent);
+    text-decoration-color: currentColor;
   }
 
   figure-slot {
