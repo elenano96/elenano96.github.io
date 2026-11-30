@@ -5,6 +5,8 @@ summary: A voice-first learning companion that works with no internet, designed 
 stack: [Raspberry Pi 5, Whisper, Piper, Kiwix, Kolibri]
 status: soon
 year: 2026
+link: https://claude.ai/artifact/WDD7xzWjB914QVfXJDMngw
+linkType: deck
 permalink: apacheta
 ---
 
@@ -13,6 +15,8 @@ An apacheta is a cairn by the side of an Andean path: every traveller who passes
 ## The idea
 
 In many rural schools in the Puna, the high plateau of northwest Argentina, the teacher can only make it in a few days a week, and children of different grades share one classroom. Apacheta is a box that listens to spoken questions and answers them with no internet connection, drawing on libraries of knowledge that matter for life there: building with adobe, high-altitude farming, water and energy, practical trades, and the core curriculum.
+
+To picture it: something like a voice assistant such as Alexa, but one that works offline and doesn't depend on any company. It's an early idea, and its shape may change.
 
 It doesn't replace the teacher. It extends their presence on the days they can't be there. The teacher sets the topics, the schedule and the limits, and reviews every session.
 
@@ -40,4 +44,4 @@ Earlier projects show that the device is the easy part. OLPC ran into trouble wi
 
 ## Status
 
-This is an idea being explored. The hardware is a shortlist, and all of it still needs testing. The first step is a test bench on a regular PC: run all the software locally and measure the quality of the answers before building a prototype.
+This is an idea being explored. The hardware is a shortlist, and all of it still needs testing. The full slide deck, which I keep updating, is linked above. The first step is a test bench on a regular PC: run all the software locally and measure the quality of the answers before building a prototype.

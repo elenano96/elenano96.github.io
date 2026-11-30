@@ -24,10 +24,22 @@ const work = defineCollection({
     status: z.enum(["published", "building", "soon"]),
     year: z.number().optional(),
     link: z.url().optional(),
+    // Qué es el link: repositorio, presentación o sitio. Cambia la etiqueta.
+    linkType: z.enum(["repo", "deck", "site"]).default("repo"),
     demo: z.string().optional(),
     demoPending: z.boolean().optional(),
     permalink: z.string().optional(),
   }),
 })
 
-export const collections = { notes, work }
+// Páginas de texto fijas (por ahora, "Sobre mí"). Misma regla: es/ y en/
+// con el mismo nombre de archivo.
+const pages = defineCollection({
+  loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+  }),
+})
+
+export const collections = { notes, work, pages }

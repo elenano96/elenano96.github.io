@@ -39,15 +39,12 @@ lo que no estaba en los datos quedó afuera.
 
 ## 4. Proyecto 03 (Apacheta)
 
-- [CONFIRMAR] En tus datos figuraba como "Proyecto con Alexa", pero la
-  presentación no menciona Alexa y plantea "cero nube, cero cuentas de
-  terceros". Lo publiqué como "Apacheta". Si Alexa es otro proyecto, avisame.
-- [DECIDIR] Dejé afuera del sitio: lo de tus primos y padrinos docentes, el
-  piloto en escuelas de tus familiares, las estadísticas de escuelas rurales,
-  la referencia a "GIA" (no sé si es una empresa) y la lista de especialistas.
-  Si querés sumar algo, decime qué.
-- [DECIDIR] ¿Linkear la presentación desde la página? Hoy no está linkeada.
-- Estado "Próximamente": cambialo a `building` cuando arranque la fase 0.
+- Alexa aparece solo como comparación para imaginar la idea, y la página
+  linkea a la presentación.
+- [DECIDIR] La presentación es pública con el link e incluye datos personales
+  (familiares docentes, piloto en sus escuelas). Revisá que estés cómoda con
+  eso, ahora que se puede llegar a ella desde el sitio.
+- Estado "Próximamente": pasalo a `building` cuando arranque la fase 0.
 
 ## 5. Proyecto 02 (Consultor de stacks)
 
@@ -55,9 +52,14 @@ lo que no estaba en los datos quedó afuera.
 
 ## 6. Sobre mí
 
-- [COMPLETAR] Está armada solo con los datos que pasaste, por eso es corta.
-  Tu CV no se usó para el sitio. Si querés sumar experiencia, pasame qué partes
-  se pueden publicar (sin nombres de empresas ni clientes).
+- Armada con tu CV, sin nombres de empresas, clientes ni del regulador, y sin
+  teléfono ni barrio. Texto en `src/content/pages/es/sobre-mi.md` y
+  `src/content/pages/en/sobre-mi.md`.
+- [REVISAR] Puse "cinco cuentas corporativas" y "más de diez bancos", que
+  salen del CV. Sacalos si preferís no dar cifras.
+- [DECIDIR] El CV dice "Inglés A2". No lo puse en el sitio.
+- Foto: `src/assets/photos/elena-miranda.webp` (recortada arriba). Para
+  cambiarla, reemplazá ese archivo con el mismo nombre.
 
 ## 7. Notas
 

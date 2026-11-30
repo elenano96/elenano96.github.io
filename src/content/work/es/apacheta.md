@@ -5,6 +5,8 @@ summary: Un compañero de saberes que conversa por voz y sin internet, pensado p
 stack: [Raspberry Pi 5, Whisper, Piper, Kiwix, Kolibri]
 status: soon
 year: 2026
+link: https://claude.ai/artifact/WDD7xzWjB914QVfXJDMngw
+linkType: deck
 permalink: apacheta
 ---
 
@@ -13,6 +15,8 @@ Una apacheta es un montículo de piedras al costado de los caminos andinos: cada
 ## La idea
 
 En muchas escuelas rurales de la Puna el docente llega pocas veces por semana y se trabaja en plurigrado. Apacheta es una caja que escucha preguntas en voz alta y responde, sin internet, a partir de bibliotecas de saberes útiles para vivir ahí: construcción con adobe, agricultura de altura, agua y energía, oficios, y el currículo base.
+
+Para imaginarlo: algo parecido a un asistente de voz como Alexa, pero que funciona sin internet y sin depender de una empresa. Es una idea inicial y la forma puede cambiar.
 
 No reemplaza al docente: extiende su presencia los días en que no puede llegar. El docente define los temas, los horarios y los límites, y revisa cada sesión.
 
@@ -40,4 +44,4 @@ Los antecedentes muestran que el dispositivo es la parte fácil. OLPC tuvo probl
 
 ## Estado
 
-Es una idea en exploración. El hardware es candidato y está todo a validar. El primer paso es un banco de pruebas en una PC: correr todo el software localmente y medir la calidad de las respuestas antes de armar un prototipo.
+Es una idea en exploración. El hardware es candidato y está todo a validar. La presentación completa, que voy actualizando, está en el link de arriba. El primer paso es un banco de pruebas en una PC: correr todo el software localmente y medir la calidad de las respuestas antes de armar un prototipo.

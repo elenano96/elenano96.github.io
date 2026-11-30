@@ -51,7 +51,9 @@ const es = {
   "work.status.soon": "Próximamente",
   "work.kicker": "Trabajo",
   "work.back": "Volver al índice",
-  "work.repo": "Repositorio",
+  "work.link.repo": "Repositorio",
+  "work.link.deck": "Presentación",
+  "work.link.site": "Sitio",
   "work.demo.full": "Abrir la demo completa",
   "work.demo.caption": "Demo con datos ficticios. Lo que edites queda solo en tu navegador.",
   "work.demo.pending":
@@ -70,12 +72,7 @@ const es = {
   "about.title": "Sobre mí",
   "about.description":
     "Project manager de automatización y estudiante de Sistemas en la UBA, con base en UX/UI.",
-  "about.p1":
-    "Soy project manager de automatización y estudio Sistemas en la Universidad de Buenos Aires. Mi base es el diseño UX/UI.",
-  "about.p2":
-    "Diseño y construyo herramientas para gestionar proyectos de software. Las que están publicadas o en construcción figuran en el",
-  "about.p2Link": "índice de trabajos",
-  "about.p3": "Vivo en Buenos Aires, Argentina.",
+  "about.photoAlt": "Elena Miranda con una notebook, sobre fondo blanco.",
   "about.contact": "Contacto",
   "about.email": "Email",
 
@@ -132,7 +129,9 @@ const en: Record<keyof typeof es, string> = {
   "work.status.soon": "Coming soon",
   "work.kicker": "Work",
   "work.back": "Back to the index",
-  "work.repo": "Repository",
+  "work.link.repo": "Repository",
+  "work.link.deck": "Slide deck",
+  "work.link.site": "Website",
   "work.demo.full": "Open the full demo",
   "work.demo.caption": "Demo running on fictional data. Anything you edit stays in your browser.",
   "work.demo.pending":
@@ -151,12 +150,7 @@ const en: Record<keyof typeof es, string> = {
   "about.title": "About",
   "about.description":
     "Automation project manager and Systems student at the University of Buenos Aires, with a UX/UI background.",
-  "about.p1":
-    "I'm an automation project manager and a Systems student at the University of Buenos Aires. My background is in UX/UI design.",
-  "about.p2":
-    "I design and build tools for running software projects. The ones that are live or in progress are listed in the",
-  "about.p2Link": "work index",
-  "about.p3": "I live in Buenos Aires, Argentina.",
+  "about.photoAlt": "Elena Miranda holding a laptop against a white background.",
   "about.contact": "Contact",
   "about.email": "Email",
 
