@@ -74,6 +74,9 @@ una landing.
 - Separación por líneas y espacio, no por cajas. Esquinas rectas (0 a 2px).
 - Movimiento: solo transición de página y hover. Respeta
   `prefers-reduced-motion`.
+- Barra superior fija con fondo sólido. En mobile, menú con `popover` nativo.
+  Áreas táctiles de 44px mínimo.
+- Notas se oculta sola mientras no haya notas publicadas.
 - Responsive desde 360px. Contraste AA mínimo en claro y oscuro.
 
 ### Prohibido

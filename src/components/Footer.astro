@@ -1,18 +1,24 @@
 ---
 import { SITE } from "@/consts"
 import { rssHref, useT, type Lang } from "@/i18n"
+import { hasPublishedNotes } from "@/lib/content"
 
 type Props = { lang: Lang }
 
 const { lang } = Astro.props
 const t = useT(lang)
+const showNotes = await hasPublishedNotes(lang)
 ---
 
 <footer data-grid>
   <p>&copy; {new Date().getFullYear()} {SITE.name}</p>
   <ul>
-    <li><a href={rssHref(lang)}>{t("footer.rss")}</a></li>
-    <li><a href={SITE.linkedin} rel="noopener noreferrer">LinkedIn</a></li>
+    {showNotes && <li><a href={rssHref(lang)}>{t("footer.rss")}</a></li>}
+    <li>
+      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer"
+        >LinkedIn</a
+      >
+    </li>
     {SITE.github && (
         <li><a href={SITE.github} rel="noopener noreferrer">GitHub</a></li>
       )}

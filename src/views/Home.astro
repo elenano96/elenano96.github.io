@@ -4,7 +4,7 @@ import WorkIndex from "@/components/WorkIndex.astro"
 import { SITE } from "@/consts"
 import { href, otherLang, useT, type Lang } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
-import { getNotes, getWork } from "@/lib/content"
+import { getNotes, getWork, hasPublishedNotes } from "@/lib/content"
 
 type Props = { lang: Lang }
 
@@ -12,6 +12,7 @@ const { lang } = Astro.props
 const t = useT(lang)
 const work = await getWork(lang)
 const notes = (await getNotes(lang)).slice(0, 3)
+const showNotes = await hasPublishedNotes(lang)
 const count = (n: number) => String(n).padStart(2, "0")
 ---
 
@@ -43,13 +44,15 @@ const count = (n: number) => String(n).padStart(2, "0")
     <WorkIndex lang={lang} items={work} />
   </section>
 
-  <section>
-    <header data-section-head>
-      <h2><a href={href(lang, "notes")}>{t("home.notes")}</a></h2>
-      <span>{count(notes.length)}</span>
-    </header>
-    <NoteIndex lang={lang} items={notes} />
-  </section>
+  {showNotes && (
+      <section>
+        <header data-section-head>
+          <h2><a href={href(lang, "notes")}>{t("home.notes")}</a></h2>
+          <span>{count(notes.length)}</span>
+        </header>
+        <NoteIndex lang={lang} items={notes} />
+      </section>
+  )}
 </Layout>
 
 <style>

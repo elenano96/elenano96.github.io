@@ -1,7 +1,7 @@
 ---
 import { SITE } from "@/consts"
 import { otherLang, rssHref, useT, withBase, type Lang } from "@/i18n"
-import { pageTitle } from "@/lib/content"
+import { hasPublishedNotes, pageTitle } from "@/lib/content"
 
 type Props = {
   lang: Lang
@@ -23,6 +23,7 @@ const fullTitle = title ? pageTitle(title) : SITE.name
 const desc = description ?? t("site.description")
 const ogImage = abs(withBase(`/og-${lang}.png`))
 const hreflang = { es: "es", en: "en" } as const
+const showNotes = await hasPublishedNotes(lang)
 ---
 
 <head>
@@ -64,12 +65,14 @@ const hreflang = { es: "es", en: "en" } as const
 
   <link rel="icon" type="image/svg+xml" href={withBase("/favicon.svg")}>
   <link rel="sitemap" href={withBase("/sitemap-index.xml")}>
-  <link
-    rel="alternate"
-    type="application/rss+xml"
-    title={`${SITE.name} (${hreflang[lang]})`}
-    href={abs(rssHref(lang))}
-  >
+  {showNotes && (
+      <link
+        rel="alternate"
+        type="application/rss+xml"
+        title={`${SITE.name} (${hreflang[lang]})`}
+        href={abs(rssHref(lang))}
+      />
+    )}
 
   <meta property="og:title" content={title ?? SITE.name}>
   <meta property="og:description" content={desc}>
