@@ -3,6 +3,37 @@
 Sitio personal bilingüe de elena miranda. Astro 7, CSS nativo (sin Tailwind ni
 framework de UI), Markdown. Publicado en GitHub Pages.
 
+## Contexto para cada sesión nueva
+
+Leé esto, `PENDIENTES.md` (lo que falta, por impacto) y `DECISIONES.md` (lo
+ya decidido: no volver a discutirlo) antes de proponer cambios.
+
+- Sitio publicado: https://elenamiranda.com.ar (ES en `/`, EN en `/en/`).
+- Repo: `elenano96/elenano96.github.io`, rama `main`. Cuenta de GitHub
+  temporal: la original `lenumiranda` está en recuperación. Mientras tanto
+  el sitio no muestra links a GitHub (`github` y `repo` en null en
+  `src/consts.ts`).
+- Dominio en NIC.ar, DNS en Cloudflare: 4 registros A a GitHub Pages y CNAME
+  `www`, **todos "DNS only" (nube gris)**. No activar el proxy naranja.
+- GitHub Pages: origen "GitHub Actions", custom domain cargado, Enforce HTTPS.
+- Sesiones en la nube: usar el entorno "elenano96.github.io" (tiene el repo
+  y permite entrar al sitio publicado para verificarlo).
+- Proyecto 03 (Apacheta) linkea a una presentación en claude.ai que Elena
+  actualiza aparte. El tablero (01) es copia de `lenumiranda/pm-dashboard-public`.
+- Elena trabaja desde distintos dispositivos y su nivel de programación es
+  básico: explicaciones paso a paso, en español.
+
+### Flujo de trabajo
+
+1. `git pull` antes de tocar nada: puede haber cambios hechos desde otra
+   sesión o desde la web de GitHub.
+2. Hacer el cambio en ES y EN, correr `bun run build` (0 errores).
+3. Revisar visualmente si es un cambio de diseño (ver "Dirección visual").
+4. Commit con mensaje en español y `git push` a `main`: se publica solo en
+   alrededor de un minuto. Verificar en https://elenamiranda.com.ar.
+5. Si cambia algo pendiente o se toma una decisión, actualizar
+   `PENDIENTES.md` o `DECISIONES.md` en el mismo commit.
+
 ## Comandos
 
 ```bash
