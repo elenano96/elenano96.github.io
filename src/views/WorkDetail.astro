@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets"
 import { render, type CollectionEntry } from "astro:content"
 import PageHead from "@/components/PageHead.astro"
 import { href, otherLang, useT, withBase, type Lang } from "@/i18n"
@@ -18,11 +19,15 @@ const { Content } = await render(entry)
 const alternate =
   translation && href(otherLang(lang), "work", entrySlug(translation))
 
-// Trabajo anterior y siguiente en el índice, para recorrerlos en orden.
-const all = await getWork(lang)
+// Trabajo anterior y siguiente dentro del mismo grupo, en orden.
+const all = await getWork(lang, data.group)
 const index = all.findIndex((item) => item.id === entry.id)
 const prev = all[index - 1]
 const next = all[index + 1]
+// La ficha se muestra solo si tiene al menos un dato.
+const hasMeta = Boolean(
+  data.status || data.year || data.context || data.role || data.stack.length || data.link,
+)
 ---
 
 <Layout
@@ -37,15 +42,30 @@ const next = all[index + 1]
     title={data.name}
     lede={data.summary}
   >
+    {hasMeta && (
     <dl data-meta slot="meta">
-      <div>
-        <dt>{t("work.col.status")}</dt>
-        <dd>{t(`work.status.${data.status}`)}</dd>
-      </div>
+      {data.status && (
+          <div>
+            <dt>{t("work.col.status")}</dt>
+            <dd>{t(`work.status.${data.status}`)}</dd>
+          </div>
+        )}
       {data.year && (
           <div>
             <dt>{t("work.col.year")}</dt>
             <dd>{data.year}</dd>
+          </div>
+        )}
+      {data.context && (
+          <div>
+            <dt>{t("work.col.context")}</dt>
+            <dd>{data.context}</dd>
+          </div>
+        )}
+      {data.role && (
+          <div>
+            <dt>{t("work.col.role")}</dt>
+            <dd>{data.role}</dd>
           </div>
         )}
       {data.stack.length > 0 && (
@@ -63,10 +83,29 @@ const next = all[index + 1]
           </div>
         )}
     </dl>
+    )}
   </PageHead>
 
   <work-body data-grid>
     <prose-content data-numbered><Content /></prose-content>
+    {data.gallery.length > 0 && (
+        <section data-gallery aria-label={t("work.gallery")}>
+          {data.gallery.map((img, i) => (
+            <figure>
+              <Image
+                src={img.src}
+                alt={img.alt}
+                widths={[640, 960, img.src.width]}
+                sizes="(width >= 56rem) 60vw, 100vw"
+                loading="lazy"
+              />
+              <figcaption>
+                {t("work.demo.figure")} {data.number}.{i + 1}
+              </figcaption>
+            </figure>
+          ))}
+        </section>
+      )}
     {(data.demo || data.demoPending) && (
         <figure>
           {data.demo ? (
@@ -122,8 +161,26 @@ const next = all[index + 1]
 
   prose-content,
   figure,
+  [data-gallery],
   [data-pager] {
     grid-column: 1 / -1;
+  }
+
+  /* Galería: imágenes a todo el ancho de la columna, con borde de 1px. */
+  [data-gallery] {
+    display: grid;
+    row-gap: var(--space-l);
+
+    figure {
+      grid-column: auto;
+    }
+
+    :global(img) {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      border: 1px solid var(--foreground);
+    }
   }
 
   iframe,
@@ -211,7 +268,8 @@ const next = all[index + 1]
       grid-column: 1 / span 7;
     }
 
-    figure {
+    figure,
+    [data-gallery] {
       grid-column: 1 / span 7;
     }
 

@@ -91,9 +91,12 @@ src/
   styles/              tokens y tipografía
 ```
 
-Campos de un trabajo: `number`, `name`, `summary`, `stack` (lista), `status`
-(`published` | `building` | `soon`), `year`, `link`, `permalink`, y para la
-demo `demo` (ruta dentro de `public/`) o `demoPending: true`.
+Campos de un trabajo: `number`, `name`, `summary`, `stack` (lista), `group`
+(`current` | `earlier` | `training`), `status` (`published` | `building` |
+`research` | `soon`, opcional), `year` (número o texto), `role`, `context`,
+`gallery` (lista de `src` en `src/assets/trabajos/` + `alt`), `link`,
+`permalink`, y para la demo `demo` (ruta dentro de `public/`) o
+`demoPending: true`.
 
 ## Dirección visual: "documento técnico editorial"
 

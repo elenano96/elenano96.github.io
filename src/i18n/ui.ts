@@ -8,7 +8,7 @@ export const DEFAULT_LANG: Lang = "es"
 
 const es = {
   "site.description":
-    "Project manager de automatización y estudiante de Sistemas en la UBA. Diseño y construyo herramientas para gestionar proyectos de software.",
+    "Gestión de proyectos y producto digital. Estudio la Licenciatura en Sistemas de Información en la UBA.",
   "site.skip": "Saltar al contenido",
   "site.locale": "es-AR",
 
@@ -27,29 +27,32 @@ const es = {
   "theme.toDark": "Oscuro",
   "theme.toLight": "Claro",
 
+  "home.tagline": "Gestión de proyectos y producto digital.",
   "home.lede":
-    "Gestiono proyectos de automatización y estudio Sistemas en la UBA. Vengo del diseño UX/UI: diseño y construyo herramientas para gestionar proyectos de software.",
-  "home.meta.role": "Rol",
-  "home.meta.roleValue": "Project manager de automatización",
-  "home.meta.location": "Ubicación",
-  "home.meta.locationValue": "Buenos Aires, Argentina",
-  "home.meta.status": "Estado",
-  "home.meta.statusValue": "Construyendo 02, Consultor de stacks",
+    "Desde 2018 trabajo en proyectos de software. Diseñé, desarrollé y gestioné sitios e intranets para clientes; después lideré proyectos de asistentes con IA para banca, integraciones para entidades financieras y automatización de procesos. Estudio la Licenciatura en Sistemas de Información en la UBA.",
+  "home.location": "Buenos Aires",
   "home.work": "Índice de trabajos",
+  "home.earlier": "Trabajos anteriores",
+  "home.training": "Ejercicios de formación (UX/UI)",
+  "home.contact": "Contacto",
   "home.notes": "Últimas notas",
   "home.allNotes": "Todas las notas",
 
   "work.title": "Trabajos",
-  "work.description": "Índice de herramientas que diseñé y construí.",
+  "work.description": "Herramientas que desarrollo y trabajos anteriores.",
   "work.col.number": "N.º",
   "work.col.name": "Nombre",
+  "work.col.project": "Proyecto",
+  "work.col.role": "Rol",
+  "work.col.context": "Contexto",
   "work.col.summary": "Resumen",
   "work.col.stack": "Stack",
   "work.col.status": "Estado",
   "work.col.year": "Año",
   "work.col.link": "Link",
   "work.status.published": "Publicado",
-  "work.status.building": "En construcción",
+  "work.status.building": "En desarrollo",
+  "work.status.research": "En investigación",
   "work.status.soon": "Próximamente",
   "work.kicker": "Trabajo",
   "work.back": "Volver al índice",
@@ -64,6 +67,7 @@ const es = {
     "Captura pendiente. La demo se publica con datos ficticios.",
   "work.demo.figure": "Fig.",
   "work.none": "Sin definir",
+  "work.gallery": "Galería",
 
   "notes.title": "Notas",
   "notes.description": "Notas sobre gestión de proyectos, automatización y diseño.",
@@ -75,7 +79,7 @@ const es = {
 
   "about.title": "Sobre mí",
   "about.description":
-    "Project manager de automatización y estudiante de Sistemas en la UBA, con base en UX/UI.",
+    "Gestión de proyectos y producto digital. Estudio la Licenciatura en Sistemas de Información en la UBA.",
   "about.photoAlt": "Elena Miranda con una notebook, sobre fondo blanco.",
   "about.contact": "Contacto",
   "about.email": "Email",
@@ -90,7 +94,7 @@ const es = {
 
 const en: Record<keyof typeof es, string> = {
   "site.description":
-    "Automation project manager and Systems student at the University of Buenos Aires. I design and build tools for running software projects.",
+    "Project and digital product management. I'm studying Information Systems at the University of Buenos Aires (UBA).",
   "site.skip": "Skip to content",
   "site.locale": "en",
 
@@ -109,22 +113,24 @@ const en: Record<keyof typeof es, string> = {
   "theme.toDark": "Dark",
   "theme.toLight": "Light",
 
+  "home.tagline": "Project and digital product management.",
   "home.lede":
-    "I manage automation projects and study Systems at the University of Buenos Aires. I started out in UX/UI, and I design and build tools for running software projects.",
-  "home.meta.role": "Role",
-  "home.meta.roleValue": "Automation project manager",
-  "home.meta.location": "Location",
-  "home.meta.locationValue": "Buenos Aires, Argentina",
-  "home.meta.status": "Status",
-  "home.meta.statusValue": "Building 02, Stack advisor",
+    "I've worked on software projects since 2018. I designed, built and managed websites and intranets for clients, then led AI assistant projects for banking, integrations for financial institutions and process automation. I'm studying Information Systems at the University of Buenos Aires (UBA).",
+  "home.location": "Buenos Aires",
   "home.work": "Work index",
+  "home.earlier": "Earlier work",
+  "home.training": "Training exercises (UX/UI)",
+  "home.contact": "Contact",
   "home.notes": "Latest notes",
   "home.allNotes": "All notes",
 
   "work.title": "Work",
-  "work.description": "An index of the tools I have designed and built.",
+  "work.description": "Tools I build and earlier work.",
   "work.col.number": "No.",
   "work.col.name": "Name",
+  "work.col.project": "Project",
+  "work.col.role": "Role",
+  "work.col.context": "Context",
   "work.col.summary": "Summary",
   "work.col.stack": "Stack",
   "work.col.status": "Status",
@@ -132,6 +138,7 @@ const en: Record<keyof typeof es, string> = {
   "work.col.link": "Link",
   "work.status.published": "Published",
   "work.status.building": "In progress",
+  "work.status.research": "Research",
   "work.status.soon": "Coming soon",
   "work.kicker": "Work",
   "work.back": "Back to the index",
@@ -146,6 +153,7 @@ const en: Record<keyof typeof es, string> = {
     "Screenshot pending. The demo will run on fictional data.",
   "work.demo.figure": "Fig.",
   "work.none": "Not set",
+  "work.gallery": "Gallery",
 
   "notes.title": "Notes",
   "notes.description": "Notes on project management, automation and design.",
@@ -157,7 +165,7 @@ const en: Record<keyof typeof es, string> = {
 
   "about.title": "About",
   "about.description":
-    "Automation project manager and Systems student at the University of Buenos Aires, with a UX/UI background.",
+    "Project and digital product management. I'm studying Information Systems at the University of Buenos Aires (UBA).",
   "about.photoAlt": "Elena Miranda holding a laptop against a white background.",
   "about.contact": "Contact",
   "about.email": "Email",

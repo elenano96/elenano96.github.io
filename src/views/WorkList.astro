@@ -3,13 +3,15 @@ import PageHead from "@/components/PageHead.astro"
 import WorkIndex from "@/components/WorkIndex.astro"
 import { href, otherLang, useT, type Lang } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
-import { getWork } from "@/lib/content"
+import { entrySlug, getWork } from "@/lib/content"
 
 type Props = { lang: Lang }
 
 const { lang } = Astro.props
 const t = useT(lang)
-const work = await getWork(lang)
+const work = await getWork(lang, "current")
+const earlier = await getWork(lang, "earlier")
+const training = (await getWork(lang, "training"))[0]
 ---
 
 <Layout
@@ -21,4 +23,34 @@ const work = await getWork(lang)
 >
   <PageHead title={t("work.title")} lede={t("work.description")} />
   <WorkIndex lang={lang} items={work} />
+
+  <section>
+    <header data-section-head>
+      <h2>{t("home.earlier")}</h2>
+    </header>
+    <WorkIndex lang={lang} items={earlier} variant="earlier" />
+    {training && (
+      <p data-training>
+        <a href={href(lang, "work", entrySlug(training))}>{t("home.training")}</a>
+      </p>
+    )}
+  </section>
 </Layout>
+
+<style>
+  section {
+    margin-block-start: var(--space-2xl-3xl);
+  }
+
+  [data-training] {
+    margin-block-start: var(--space-s);
+    font-family: var(--font-mono);
+    font-size: var(--step-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+
+    a {
+      color: var(--accent);
+    }
+  }
+</style>

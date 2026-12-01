@@ -1,16 +1,17 @@
 ---
 number: "03"
 name: Apacheta
-summary: Un compañero de saberes que conversa por voz y sin internet, pensado para escuelas rurales de la Puna. Idea en exploración.
+summary: Asistente de voz sin conexión para escuelas rurales de la Puna.
 stack: [Raspberry Pi 5, Whisper, Piper, Kiwix, Kolibri]
-status: soon
+status: research
 year: 2026
+role: investigación · definición del concepto
 link: https://claude.ai/artifact/WDD7xzWjB914QVfXJDMngw
 linkType: deck
 permalink: apacheta
 ---
 
-Una apacheta es un montículo de piedras al costado de los caminos andinos: cada viajero que pasa suma la suya. Este proyecto se construye igual, de a poco y a la vista.
+Una apacheta es un montículo de piedras al costado de los caminos andinos: cada viajero que pasa suma la suya.
 
 ## La idea
 
@@ -18,13 +19,13 @@ En muchas escuelas rurales de la Puna el docente llega pocas veces por semana y 
 
 Para imaginarlo: algo parecido a un asistente de voz como Alexa, pero que funciona sin internet y sin depender de una empresa. Es una idea inicial y la forma puede cambiar.
 
-No reemplaza al docente: extiende su presencia los días en que no puede llegar. El docente define los temas, los horarios y los límites, y revisa cada sesión.
+No reemplaza al docente. El docente define los temas, los horarios y los límites, y revisa cada sesión.
 
 ## Cómo funcionaría
 
 1. **Escucha.** Alguien pregunta en voz alta, como en una charla.
 2. **Transcribe.** La voz pasa a texto dentro del equipo.
-3. **Busca y piensa.** Un modelo de lenguaje chico responde solo a partir de bibliotecas curadas.
+3. **Busca.** Un modelo de lenguaje chico responde solo a partir de bibliotecas curadas.
 4. **Responde.** El texto vuelve a voz, también dentro del equipo.
 5. **Registra.** Cada sesión queda guardada para que el docente la revise.
 
@@ -35,12 +36,11 @@ Funciona con un panel solar y una batería. No usa nube, internet ni cuentas de 
 - **Offline primero.** Se actualiza con un pendrive.
 - **Software libre.** Sin licencias ni servicios de terceros.
 - **Duradero.** Pensado para frío bajo cero, polvo y altura.
-- **Supervisado.** La IA acompaña; el docente decide.
 - **Auditable.** Cada respuesta queda registrada y trazada a su fuente. Si algo no está en la biblioteca, la respuesta es "no sé, preguntale a tu docente".
 
 ## Antes de construir nada
 
-Los antecedentes muestran que el dispositivo es la parte fácil. OLPC tuvo problemas de mantenimiento, capacitación y soporte; el Plan Ceibal funcionó por el ecosistema que lo sostuvo en el tiempo. Por eso las primeras preguntas no son técnicas: quién lo mantiene, quién lo enseña y quién lo repara.
+OLPC tuvo problemas de mantenimiento, capacitación y soporte; el Plan Ceibal funcionó por el ecosistema que lo sostuvo en el tiempo. Por eso las primeras preguntas no son técnicas: quién lo mantiene, quién lo enseña y quién lo repara.
 
 ## Estado
 

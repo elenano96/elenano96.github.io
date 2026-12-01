@@ -18,6 +18,9 @@ for (const [lang, path] of [
     document.documentElement.dataset.theme = "light"
     for (const el of document.querySelectorAll("header, footer, section"))
       el.remove()
+    // Solo nombre y bajada: el párrafo largo y la línea de contacto no entran.
+    for (const el of document.querySelectorAll("[data-lede], [data-links]"))
+      el.remove()
     const lede = document.querySelector("home-statement p")
     const statement = document.querySelector("home-statement")
     statement.style.padding = "56px 0"

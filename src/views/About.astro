@@ -1,9 +1,9 @@
 ---
 import { Image } from "astro:assets"
 import { getEntry, render } from "astro:content"
+import ContactList from "@/components/ContactList.astro"
 import PageHead from "@/components/PageHead.astro"
 import photo from "@/assets/photos/elena-miranda.webp"
-import { SITE } from "@/consts"
 import { href, otherLang, useT, type Lang } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
 
@@ -15,16 +15,6 @@ const t = useT(lang)
 const page = await getEntry("pages", `${lang}/sobre-mi`)
 if (!page) throw new Error(`Falta src/content/pages/${lang}/sobre-mi.md`)
 const { Content } = await render(page)
-
-const pretty = (url: string) =>
-  url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")
-const contacts = [
-  { label: "LinkedIn", href: SITE.linkedin, text: pretty(SITE.linkedin) },
-  ...(SITE.github
-    ? [{ label: "GitHub", href: SITE.github, text: pretty(SITE.github) }]
-    : []),
-  { label: t("about.email"), href: `mailto:${SITE.email}`, text: SITE.email },
-]
 ---
 
 <Layout
@@ -52,21 +42,7 @@ const contacts = [
     <header data-section-head>
       <h2>{t("about.contact")}</h2>
     </header>
-    <ul data-contact>
-      {contacts.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              target={item.href.startsWith("http") ? "_blank" : undefined}
-              rel="noopener noreferrer"
-              data-grid
-            >
-              <span>{item.label}</span>
-              <span>{item.text}</span>
-            </a>
-          </li>
-        ))}
-    </ul>
+    <ContactList lang={lang} />
   </section>
 </Layout>
 
@@ -133,63 +109,6 @@ const contacts = [
 
   section {
     margin-block-start: var(--space-2xl-3xl);
-  }
-
-  [data-contact] {
-    border-block-start: 1px solid var(--foreground);
-
-    li {
-      border-block-end: 1px solid var(--border);
-    }
-
-    a {
-      row-gap: var(--space-3xs);
-      margin-inline: calc(-1 * var(--row-bleed));
-      padding: var(--space-s) var(--row-bleed);
-      color: var(--foreground);
-      text-decoration: none;
-      transition:
-        background-color var(--duration) var(--ease),
-        color var(--duration) var(--ease);
-
-      &:hover,
-      &:focus-visible {
-        background-color: var(--foreground);
-        color: var(--background);
-
-        span {
-          color: inherit;
-        }
-      }
-    }
-
-    span {
-      grid-column: 1 / -1;
-      overflow-wrap: anywhere;
-    }
-
-    span:first-child {
-      font-family: var(--font-mono);
-      font-size: var(--step-mono);
-      letter-spacing: var(--tracking-mono);
-      text-transform: uppercase;
-      color: var(--muted-foreground);
-    }
-
-    span:last-child {
-      font-size: var(--step-1);
-      font-weight: 650;
-      font-stretch: 88%;
-    }
-
-    @media (width >= 56rem) {
-      a {
-        align-items: baseline;
-      }
-
-      span:first-child { grid-column: 1 / span 2; }
-      span:last-child { grid-column: 3 / -1; }
-    }
   }
 
   @media (width >= 56rem) {

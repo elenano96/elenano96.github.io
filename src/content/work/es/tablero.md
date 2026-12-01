@@ -1,16 +1,17 @@
 ---
 number: "01"
-name: Automation PM Dashboard
-summary: Tablero de seguimiento para PMs de proyectos de automatización. Roadmap, horas por etapa y rol, desvío de plazo y registro RAID en una sola vista.
+name: Tablero de seguimiento de proyectos
+summary: Muestra en una página estática el roadmap, las horas por etapa y rol, el desvío de plazo y el registro RAID. Es la versión abierta de la herramienta que usé para gestionar mi cartera de proyectos.
 stack: [HTML, CSS, JavaScript, html2canvas]
 status: published
 year: 2026
+role: diseño · desarrollo · definición de métricas
 link: https://github.com/lenumiranda/pm-dashboard-public
 permalink: automation-pm-dashboard
 demo: /demos/automation-pm-dashboard/
 ---
 
-Es la versión open source de la herramienta que diseñé y uso para gestionar mi cartera de proyectos de automatización. La demo de abajo funciona con datos ficticios: cuatro cuentas inventadas de retail y logística, con nueve proyectos.
+Es la versión open source de la herramienta que diseñé y usé para gestionar mi cartera de proyectos de automatización. La demo de abajo funciona con datos ficticios: cuatro cuentas inventadas de retail y logística, con nueve proyectos.
 
 ## Problema
 
@@ -42,6 +43,10 @@ En un proyecto de automatización el estado suele estar repartido: el roadmap en
 Con esos datos el tablero asigna a cada proyecto un estado de plazo: en plazo, en riesgo o atrasado. Pasa a atrasado si el desvío supera el umbral o si hay un issue abierto o una etapa bloqueada.
 
 La lectura clave es comparar el consumo de horas con el avance del roadmap de la misma etapa. Si las horas van muy por delante del tiempo, la etapa probablemente necesite más horas de las estimadas.
+
+## Resultados
+
+Reemplazó las planillas manuales de seguimiento de una cartera de cinco cuentas corporativas y se usó en el reporte semanal a clientes y dirección.
 
 ## Stack
 
