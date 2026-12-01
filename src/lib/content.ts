@@ -17,10 +17,14 @@ export const entryKey = (entry: Entry) =>
 export const entrySlug = (entry: Entry) =>
   entry.data.permalink ?? entryKey(entry)
 
-export async function getWork(lang: Lang) {
+type WorkGroup = CollectionEntry<"work">["data"]["group"]
+
+/** Trabajos de un idioma. Con `group`, solo los de ese grupo. */
+export async function getWork(lang: Lang, group?: WorkGroup) {
   const all = await getCollection("work")
   return all
     .filter((entry) => entryLang(entry) === lang)
+    .filter((entry) => !group || entry.data.group === group)
     .sort((a, b) => a.data.number.localeCompare(b.data.number))
 }
 

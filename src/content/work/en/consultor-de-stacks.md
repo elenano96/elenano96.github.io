@@ -1,9 +1,10 @@
 ---
 number: "02"
 name: Stack advisor
-summary: A tool for working out which stack fits the solution you need to build.
+summary: Compares technology stacks by the type of solution to build.
 status: building
 year: 2026
+role: definition · design · development
 permalink: stack-advisor
 ---
 

@@ -1,16 +1,17 @@
 ---
 number: "01"
-name: Automation PM Dashboard
-summary: A tracking dashboard for PMs running automation projects. Roadmap, hours by stage and role, schedule variance and a RAID log in one view.
+name: Project tracking dashboard
+summary: A static page showing the roadmap, hours by stage and role, schedule variance and a RAID log. Open version of the tool I used to manage my project portfolio.
 stack: [HTML, CSS, JavaScript, html2canvas]
 status: published
 year: 2026
+role: design · development · metrics definition
 link: https://github.com/lenumiranda/pm-dashboard-public
 permalink: automation-pm-dashboard
 demo: /demos/automation-pm-dashboard/
 ---
 
-This is the open source version of the tool I designed and use to manage my portfolio of automation projects. The demo below runs on fictional data: four made-up retail and logistics accounts with nine projects between them.
+This is the open source version of the tool I designed and used to manage my portfolio of automation projects. The demo below runs on fictional data: four made-up retail and logistics accounts with nine projects between them.
 
 ## Problem
 
@@ -42,6 +43,10 @@ On an automation project, status tends to be scattered. The roadmap lives in a s
 From these, each project gets a schedule status: on track, at risk or behind. It's marked behind when the variance crosses the threshold, or when there's an open issue or a blocked stage.
 
 The key reading is hours burn against roadmap progress for the same stage. If hours run well ahead of time elapsed, that stage will probably need more hours than estimated.
+
+## Results
+
+It replaced the manual tracking spreadsheets for a portfolio of five corporate accounts and was used for weekly reporting to clients and management.
 
 ## Stack
 

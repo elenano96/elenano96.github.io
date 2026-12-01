@@ -1,20 +1,20 @@
 ---
 title: About
-description: Project manager for software and automation projects, Systems student at the University of Buenos Aires, with a UX/UI background.
+description: Project and digital product management. I'm studying Information Systems at the University of Buenos Aires (UBA).
 ---
 
-I'm a project manager for software development and process automation. I run the whole cycle: I set the scope and the roadmap, and I stay with the team until the work is in production.
+I started as a functional analyst and UX/UI designer. Since 2019 I've managed software projects in technology consulting, pharma, financial services and process automation.
 
-I sit between the technical teams and the business. I fit agile methods to each context and track every project with concrete metrics, such as hours burn, schedule variance and delivery quality.
+For the last two years I worked on AI assistants and chatbots for banking: roadmap, backlog and coordination of development, UX, QA, architecture and security teams.
 
-I started out in functional analysis and UX/UI design, and I'm studying Systems at the University of Buenos Aires. That's why I also build my own tools: the ones that are live or in progress are in the [work index](/en/work/).
+On this site I publish the tools I build and notes on project management and AI.
 
 ## Experience
 
 ### Project Manager
-2026 – present · Automation projects (RPA)
+2026 · Automation projects (RPA)
 
-- I run RPA projects for five corporate accounts in energy, oil & gas and consumer goods, from functional analysis to production.
+- I run RPA projects for five corporate accounts in industry and consumer goods, from functional analysis to production.
 - I track progress, hours burn and variance, and report weekly to clients and leadership.
 - I built the team's internal tracking dashboard and retrospectives tool, which replaced manual tracking in spreadsheets.
 
@@ -22,8 +22,8 @@ I started out in functional analysis and UX/UI design, and I'm studying Systems 
 2024 – 2026 · AI assistants and chatbots for banking
 
 - Led AI assistant and omnichannel chatbot projects, from functional definition to production.
-- Took part in strategy, roadmap and backlog, connecting business and technology.
-- Coordinated development, UX, QA, architecture, DevOps and security teams, and ran agile iterations focused on quality and metrics.
+- Took part in strategy, roadmap and backlog.
+- Coordinated development, UX, QA, architecture, DevOps and security teams, and ran the agile iterations.
 
 ### Senior Project Manager
 2023 – 2024 · Integrations for the financial system
@@ -53,10 +53,11 @@ I started out in functional analysis and UX/UI design, and I'm studying Systems 
 - BSc in Organizational Information Systems, University of Buenos Aires (in progress)
 - Teaching degree in Economics (2018)
 - Visual Arts technician (2014)
+- Teaching assistant, AI Management course, University of Buenos Aires
 - Courses: AI Management (UBA), Agile Methods (UTN), Product Manager (Microsoft), UX/UI Design and Web Development (Coderhouse)
 
 ## Tools
 
+- **AI and development:** Claude Code, Power Automate, Power Apps, VS Code, GitHub, HTML, CSS, JavaScript, WordPress
+- **Design:** Figma
 - **Management:** Azure DevOps, Jira, Microsoft Project, Dynamics 365 Project Operations, ClickUp, Asana
-- **AI and automation:** Claude Code, Power Automate, Power Apps
-- **Development and design:** VS Code, GitHub, HTML, CSS, JavaScript, WordPress, Figma

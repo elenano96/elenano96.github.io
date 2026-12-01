@@ -31,10 +31,9 @@ lo que no estaba en los datos quedó afuera.
 
 ## 3. Datos personales
 
-- [CONFIRMAR] Nombre en minúsculas ("elena miranda"), tal como lo escribiste.
-  Se cambia en `src/consts.ts`.
-- [CONFIRMAR] Bloque "Estado" del inicio: dice "Construyendo 02, Consultor de
-  stacks". Se cambia en `src/i18n/ui.ts` (`home.meta.statusValue`, ES y EN).
+- Nombre: pasó a "Elena Miranda" en todo el sitio (`src/consts.ts`).
+- El bloque Rol / Ubicación / Estado del inicio ya no existe: lo reemplaza la
+  línea "Buenos Aires · LinkedIn · Email".
 - [CONFIRMAR] El email queda visible en "Sobre mí". Para sacarlo, borrá esa
   línea de `contacts` en `src/views/About.astro`.
 
@@ -45,7 +44,8 @@ lo que no estaba en los datos quedó afuera.
 - [DECIDIR] La presentación es pública con el link e incluye datos personales
   (familiares docentes, piloto en sus escuelas). Revisá que estés cómoda con
   eso, ahora que se puede llegar a ella desde el sitio.
-- Estado "Próximamente": pasalo a `building` cuando arranque la fase 0.
+- Estado "En investigación" (`research`): pasalo a `building` cuando arranque
+  la fase 0.
 
 ## 5. Proyecto 02 (Consultor de stacks)
 
@@ -62,7 +62,21 @@ lo que no estaba en los datos quedó afuera.
 - Foto: `src/assets/photos/elena-miranda.webp` (recortada arriba). Para
   cambiarla, reemplazá ese archivo con el mismo nombre.
 
-## 7. Notas
+## 7. Contenido v2 (rama `contenido-v2`): revisar
+
+- [REVISAR] Apacheta: saqué cuatro frases tipo slogan ("se construye igual, de
+  a poco y a la vista", "extiende su presencia…", la viñeta "Supervisado" y "el
+  dispositivo es la parte fácil") y el paso "Busca y piensa" quedó "Busca".
+- [REVISAR] Sobre mí: saqué "articulando negocio y tecnología" y "con foco en
+  calidad y métricas"; el sector RPA quedó "industria y consumo masivo".
+- [REVISAR] Descripciones para buscadores (`site.description`,
+  `about.description`, `work.description`): armadas con la bajada del hero.
+- [REVISAR] Las capturas de Toltech intranet y Abrapampa muestran, en letra
+  muy chica, teléfono, email y dirección de los clientes.
+- [REVISAR] La captura del curso inicial muestra la marca de una prepaga real;
+  la página aclara que fue un ejercicio de curso.
+
+## 8. Notas
 
 - [COMPLETAR] Primera nota. Plantilla: `src/content/notes/es/plantilla.md`.
   Mientras no haya ninguna publicada, la sección Notas no aparece en el sitio;

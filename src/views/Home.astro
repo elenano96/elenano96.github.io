@@ -1,16 +1,19 @@
 ---
+import ContactList from "@/components/ContactList.astro"
 import NoteIndex from "@/components/NoteIndex.astro"
 import WorkIndex from "@/components/WorkIndex.astro"
 import { SITE } from "@/consts"
 import { href, otherLang, useT, type Lang } from "@/i18n"
 import Layout from "@/layouts/Layout.astro"
-import { getNotes, getWork, hasPublishedNotes } from "@/lib/content"
+import { entrySlug, getNotes, getWork, hasPublishedNotes } from "@/lib/content"
 
 type Props = { lang: Lang }
 
 const { lang } = Astro.props
 const t = useT(lang)
-const work = await getWork(lang)
+const work = await getWork(lang, "current")
+const earlier = await getWork(lang, "earlier")
+const training = (await getWork(lang, "training"))[0]
 const notes = (await getNotes(lang)).slice(0, 3)
 const showNotes = await hasPublishedNotes(lang)
 const count = (n: number) => String(n).padStart(2, "0")
@@ -19,21 +22,13 @@ const count = (n: number) => String(n).padStart(2, "0")
 <Layout lang={lang} route="home" alternate={href(otherLang(lang), "home")}>
   <home-statement data-grid>
     <h1>{SITE.name}</h1>
-    <p>{t("home.lede")}</p>
-    <dl data-meta>
-      <div>
-        <dt>{t("home.meta.role")}</dt>
-        <dd>{t("home.meta.roleValue")}</dd>
-      </div>
-      <div>
-        <dt>{t("home.meta.location")}</dt>
-        <dd>{t("home.meta.locationValue")}</dd>
-      </div>
-      <div>
-        <dt>{t("home.meta.status")}</dt>
-        <dd>{t("home.meta.statusValue")}</dd>
-      </div>
-    </dl>
+    <p>{t("home.tagline")}</p>
+    <p data-lede>{t("home.lede")}</p>
+    <p data-links>
+      {t("home.location")} ·{" "}
+      <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>{" "}
+      · <a href={`mailto:${SITE.email}`}>{t("about.email")}</a>
+    </p>
   </home-statement>
 
   <section>
@@ -42,6 +37,19 @@ const count = (n: number) => String(n).padStart(2, "0")
       <span>{count(work.length)}</span>
     </header>
     <WorkIndex lang={lang} items={work} />
+  </section>
+
+  <section>
+    <header data-section-head>
+      <h2>{t("home.earlier")}</h2>
+      <span>{count(earlier.length)}</span>
+    </header>
+    <WorkIndex lang={lang} items={earlier} variant="earlier" />
+    {training && (
+      <p data-training>
+        <a href={href(lang, "work", entrySlug(training))}>{t("home.training")}</a>
+      </p>
+    )}
   </section>
 
   {showNotes && (
@@ -53,6 +61,13 @@ const count = (n: number) => String(n).padStart(2, "0")
         <NoteIndex lang={lang} items={notes} />
       </section>
   )}
+
+  <section>
+    <header data-section-head>
+      <h2>{t("home.contact")}</h2>
+    </header>
+    <ContactList lang={lang} />
+  </section>
 </Layout>
 
 <style>
@@ -79,8 +94,29 @@ const count = (n: number) => String(n).padStart(2, "0")
     font-stretch: 92%;
   }
 
-  dl {
-    grid-column: 1 / -1;
+  /* Bajada larga y línea de contacto: tamaño de texto corrido y mono. */
+  [data-lede] {
+    font-size: var(--step-0);
+    line-height: 1.5;
+    font-stretch: 100%;
+    color: var(--prose-foreground);
+  }
+
+  [data-links],
+  [data-training] {
+    font-family: var(--font-mono);
+    font-size: var(--step-mono);
+    letter-spacing: var(--tracking-mono);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+
+    a {
+      color: var(--accent);
+    }
+  }
+
+  [data-training] {
+    margin-block-start: var(--space-s);
   }
 
   section + section {
@@ -98,10 +134,12 @@ const count = (n: number) => String(n).padStart(2, "0")
       grid-row: 2;
     }
 
-    dl {
-      grid-column: 10 / -1;
-      grid-row: 1 / span 2;
-      align-self: end;
+    [data-lede] {
+      grid-row: 3;
+    }
+
+    [data-links] {
+      grid-row: 4;
     }
   }
 </style>

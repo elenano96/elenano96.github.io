@@ -16,13 +16,20 @@ const notes = defineCollection({
 
 const work = defineCollection({
   loader: glob({ pattern: "**/[^_]*.md", base: "./src/content/work" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     number: z.string(),
     name: z.string(),
     summary: z.string(),
     stack: z.array(z.string()).default([]),
-    status: z.enum(["published", "building", "soon"]),
-    year: z.number().optional(),
+    // Grupo: actuales (índice principal), anteriores o ejercicios de formación.
+    group: z.enum(["current", "earlier", "training"]).default("current"),
+    status: z.enum(["published", "building", "research", "soon"]).optional(),
+    // Número o texto ("2020–2022").
+    year: z.union([z.number(), z.string()]).optional(),
+    role: z.string().optional(),
+    context: z.string().optional(),
+    // Imágenes en src/assets/trabajos/, con texto alternativo.
+    gallery: z.array(z.object({ src: image(), alt: z.string() })).default([]),
     link: z.url().optional(),
     // Qué es el link: repositorio, presentación o sitio. Cambia la etiqueta.
     linkType: z.enum(["repo", "deck", "site"]).default("repo"),

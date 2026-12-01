@@ -64,3 +64,16 @@ Una línea por decisión, con el porqué.
 - Navegación anterior / siguiente al pie de cada trabajo.
 - Links que abren en otra pestaña marcados con una flecha tipográfica (↗), oculta para lectores de pantalla. No es un ícono.
 - En pantallas táctiles las filas-link invierten color al tocarlas (no hay hover).
+
+## Fase 5: contenido v2
+
+- Posicionamiento: "Gestión de proyectos y producto digital", ya no solo PM de automatización.
+- Nombre público "Elena Miranda", con mayúsculas, en todo el sitio.
+- Trabajos anteriores en la misma colección `work`, con `group: earlier`. Ejercicios de curso con `group: training`. Anterior / siguiente recorre solo su grupo.
+- Tabla de anteriores con el mismo componente (`WorkIndex variant="earlier"`): Rol en lugar de Stack y Estado.
+- Galerías con `<Image>` de Astro desde `src/assets/trabajos/`: genera `width`, `height`, `srcset` y `loading="lazy"`.
+- Trabajo 01 renombrado "Tablero de seguimiento de proyectos" / "Project tracking dashboard". La URL no cambia.
+- Estado nuevo `research` ("En investigación") para Apacheta. `building` se lee "En desarrollo".
+- Contacto como componente (`ContactList`), usado en Sobre mí y al final del inicio.
+- Herramientas: IA y desarrollo (con WordPress), Diseño, Gestión.
+- La imagen para compartir muestra solo nombre y bajada.

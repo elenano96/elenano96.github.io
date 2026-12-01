@@ -1,20 +1,20 @@
 ---
 title: Sobre mí
-description: Project manager de proyectos de software y automatización, estudiante de Sistemas en la UBA, con base en UX/UI.
+description: Gestión de proyectos y producto digital. Estudio la Licenciatura en Sistemas de Información en la UBA.
 ---
 
-Soy project manager de proyectos de desarrollo de software y automatización de procesos. Gestiono el ciclo completo: defino alcance y roadmap, y acompaño la ejecución hasta la puesta en producción.
+Empecé como analista funcional y diseñadora UX/UI. Desde 2019 gestiono proyectos de software en consultoría tecnológica, industria farmacéutica, sistema financiero y automatización de procesos.
 
-Hago de puente entre las áreas técnicas y el negocio. Adapto las metodologías ágiles a cada contexto y sigo cada proyecto con métricas concretas, como consumo de horas, desvíos y calidad de entrega.
+Los últimos dos años trabajé en asistentes con IA y chatbots para banca: roadmap, backlog y coordinación de equipos de desarrollo, UX, QA, arquitectura y seguridad.
 
-Empecé en análisis funcional y diseño UX/UI, y estudio Sistemas en la UBA. Por eso también construyo mis propias herramientas: las que están publicadas o en construcción figuran en el [índice de trabajos](/trabajos/).
+En este sitio publico las herramientas que desarrollo y notas sobre gestión de proyectos e IA.
 
 ## Experiencia
 
 ### Project Manager
-2026 – hoy · Proyectos de automatización (RPA)
+2026 · Proyectos de automatización (RPA)
 
-- Gestiono proyectos RPA para cinco cuentas corporativas de energía, oil & gas y consumo masivo, del relevamiento funcional a la puesta en producción.
+- Gestiono proyectos RPA para cinco cuentas corporativas de industria y consumo masivo, del relevamiento funcional a la puesta en producción.
 - Controlo avance, consumo de horas y desvíos, con reporte semanal a cliente y dirección.
 - Desarrollé el tablero interno de seguimiento y la herramienta de retrospectivas del equipo, que reemplazaron el control manual en planillas.
 
@@ -22,8 +22,8 @@ Empecé en análisis funcional y diseño UX/UI, y estudio Sistemas en la UBA. Po
 2024 – 2026 · Asistentes con IA y chatbots para la banca
 
 - Lideré proyectos de asistentes con IA y chatbots omnicanal, desde la definición funcional hasta la puesta en producción.
-- Participé en la estrategia, el roadmap y el backlog, articulando negocio y tecnología.
-- Coordiné equipos de desarrollo, UX, QA, arquitectura, DevOps y seguridad, y conduje iteraciones ágiles con foco en calidad y métricas.
+- Participé en la estrategia, el roadmap y el backlog.
+- Coordiné equipos de desarrollo, UX, QA, arquitectura, DevOps y seguridad, y conduje las iteraciones ágiles.
 
 ### Sr. Project Manager
 2023 – 2024 · Integraciones para el sistema financiero
@@ -53,10 +53,11 @@ Empecé en análisis funcional y diseño UX/UI, y estudio Sistemas en la UBA. Po
 - Licenciatura en Sistemas de Información de las Organizaciones, UBA (en curso)
 - Profesora en Ciencias Económicas (2018)
 - Técnica en Artes Visuales (2014)
+- Asistente en la materia Gestión de la Inteligencia Artificial, UBA
 - Cursos: Gestión de la inteligencia artificial (UBA), Metodologías ágiles (UTN), Product Manager (Microsoft), Diseño UX/UI y Desarrollo web (Coderhouse)
 
 ## Herramientas
 
+- **IA y desarrollo:** Claude Code, Power Automate, Power Apps, VS Code, GitHub, HTML, CSS, JavaScript, WordPress
+- **Diseño:** Figma
 - **Gestión:** Azure DevOps, Jira, Microsoft Project, Dynamics 365 Project Operations, ClickUp, Asana
-- **IA y automatización:** Claude Code, Power Automate, Power Apps
-- **Desarrollo y diseño:** VS Code, GitHub, HTML, CSS, JavaScript, WordPress, Figma

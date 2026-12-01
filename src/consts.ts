@@ -8,7 +8,7 @@ export const SITE: {
   email: string
   repo: string | null
 } = {
-  name: "elena miranda",
+  name: "Elena Miranda",
   github: null, // "https://github.com/elenano96"
   linkedin: "https://www.linkedin.com/in/miranda-maria-elena/",
   email: "lenumiranda@gmail.com",
