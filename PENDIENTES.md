@@ -22,8 +22,9 @@ lo que no estaba en los datos quedó afuera.
 - [DECIDIR] Mientras uses la cuenta temporal `elenano96`, el sitio no muestra
   links a GitHub (perfil ni código). Para mostrarlos, completá `github` y
   `repo` en `src/consts.ts`.
-- [DECIDIR] Cuando recuperes `lenumiranda`: dejar el sitio en `elenano96` o
-  transferir el repo (cambia la URL, salvo que conectes un dominio propio).
+- [DECIDIR] Cuando recuperes `lenumiranda`: podés transferir el repo; con el
+  dominio propio la URL no cambia. Después de transferir, volvé a cargar el
+  dominio en Settings → Pages.
 - El trabajo 01 sí linkea al repo público `lenumiranda/pm-dashboard-public`.
   Si la cuenta vieja fue hackeada (no solo perdiste el acceso), sacá ese
   `link` hasta recuperarla.
